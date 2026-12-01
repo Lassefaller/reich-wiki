@@ -66,7 +66,7 @@ export const ROLLEN_HINWEIS: Record<string, string> = {
 
 export const DETAIL_HINWEIS: Record<Detail, string> = {
   kurz: "Detailstufe KURZ: \"answer\" höchstens ca. 80 Wörter – nur das Nötigste, Schritte als kurze Liste.",
-  ausfuehrlich: "Detailstufe AUSFÜHRLICH: \"answer\" vollständig mit Ursachen, Schritten, Werten und Praxistipps (ca. 150–400 Wörter, bei Fehlersuche gern gegliedert).",
+  ausfuehrlich: "Detailstufe AUSFÜHRLICH: \"answer\" mit Ursachen, Schritten, Werten und Praxistipps – vollständig, aber ohne Füllstoff (ca. 120–280 Wörter, bei Fehlersuche gern gegliedert).",
 };
 
 export const OUTPUT_SCHEMA = {

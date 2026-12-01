@@ -366,10 +366,20 @@
       '<div class="shell__body"><header class="mobilebar"><button type="button" class="iconbtn menu-toggle" aria-label="Menü öffnen" aria-controls="sidebar" aria-expanded="false">' + ICON.menu + '</button>' +
       '<a class="brand" href="#/fragen" aria-label="Reich Wiki Startseite"><img src="assets/img/reich-logo.png" alt="Reich" width="80" height="23"><span class="brand__tag">Wiki</span></a>' +
       '<button type="button" class="iconbtn" data-cmdk aria-label="Suchen">' + ICON.search + '</button></header>' +
-      '<main class="main" id="main" tabindex="-1"></main></div></div>';
+      '<main class="main" id="main" tabindex="-1"></main></div>' +
+      // Handy: Tab-Leiste unten für die Daumen-Bedienung
+      '<nav class="tabbar" aria-label="Schnellnavigation">' +
+      '<a href="#/fragen" data-nav="#/fragen">' + ICON.chat + '<span>Fragen</span></a>' +
+      '<a href="#/wissen" data-nav="#/wissen">' + ICON.book + '<span>Wissen</span></a>' +
+      (isChef()
+        ? '<a href="#/offene-fragen" data-nav="#/offene-fragen">' + ICON.inbox + '<span>Offen</span><span class="badge-count tabbar__badge" data-open-count hidden></span></a>'
+        : '<a href="#/meine-fragen" data-nav="#/meine-fragen">' + ICON.history + '<span>Meine</span></a>') +
+      '<button type="button" class="tabbar__more" data-open-nav aria-controls="sidebar" aria-expanded="false">' + ICON.menu + '<span>Mehr</span></button>' +
+      '</nav></div>';
 
     var toggle = $('.menu-toggle'), ubtn = $('.usermenu__btn'), panel = $('.usermenu__panel');
     toggle.addEventListener('click', function () { setNavOpen(true); });
+    $$('[data-open-nav]').forEach(function (b) { b.addEventListener('click', function () { setNavOpen(true); }); });
     $$('[data-close-nav]').forEach(function (b) { b.addEventListener('click', function () { setNavOpen(false); }); });
     ubtn.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -390,7 +400,7 @@
     var shell = $('.shell'); if (!shell) return;
     shell.classList.toggle('is-nav-open', open);
     $('.scrim').hidden = !open;
-    var t = $('.menu-toggle'); if (t) t.setAttribute('aria-expanded', String(open));
+    $$('.menu-toggle, [data-open-nav]').forEach(function (t) { t.setAttribute('aria-expanded', String(open)); });
     if (open) { var a = $('.sidenav a'); if (a) a.focus(); }
   }
 
@@ -454,10 +464,10 @@
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openPalette(); }
   });
   function renderNavBadge() {
-    var b = $('[data-open-count]');
-    if (!b) return;
-    b.textContent = S.openCount > 99 ? '99+' : String(S.openCount);
-    b.hidden = !S.openCount;
+    $$('[data-open-count]').forEach(function (b) {
+      b.textContent = S.openCount > 99 ? '99+' : String(S.openCount);
+      b.hidden = !S.openCount;
+    });
   }
   function setActiveNav(hash) {
     $$('[data-nav]').forEach(function (a) {
@@ -757,7 +767,11 @@
   /* ============================== Ansicht: Fragen ============================== */
   var SAMPLE_QUESTIONS = ['Wie entlüfte ich einen Heizkörper?', 'Was tun bei Gasgeruch?', 'Welcher Heizungsdruck ist normal?', 'Wer darf eine Klimaanlage befüllen?'];
   var DETAIL_KEY = 'reichwiki.detail';
-  function getDetail() { try { return localStorage.getItem(DETAIL_KEY) === 'kurz' ? 'kurz' : 'ausfuehrlich'; } catch (e) { return 'ausfuehrlich'; } }
+  // Ohne eigene Wahl: am Handy „Kurz“ (schnell, passt auf den Bildschirm), am PC „Ausführlich“
+  function getDetail() {
+    var fallback = window.innerWidth < 720 ? 'kurz' : 'ausfuehrlich';
+    try { var v = localStorage.getItem(DETAIL_KEY); return v === 'kurz' || v === 'ausfuehrlich' ? v : fallback; } catch (e) { return fallback; }
+  }
   function setDetail(v) { try { localStorage.setItem(DETAIL_KEY, v); } catch (e) { /* egal */ } }
 
   async function viewAsk(main, token) {
@@ -1372,13 +1386,13 @@
     users.forEach(function (u) { S.people[u.id] = u; });
     main.innerHTML = '<div class="page-head"><div><p class="eyebrow">Für den Chef</p><h1>Zugänge</h1><p>' + plural(users.filter(function (u) { return u.active; }).length, 'aktiver Zugang', 'aktive Zugänge') + '</p></div>' +
       '<button type="button" class="btn" data-new>' + ICON.plus + 'Neuer Zugang</button></div>' +
-      '<div class="table-wrap"><table><thead><tr><th>Benutzername</th><th>Name</th><th>Rolle</th><th>Status</th><th>Letzte Anmeldung</th><th><span class="sr-only">Aktionen</span></th></tr></thead><tbody>' +
+      '<div class="table-wrap table-wrap--cards"><table><thead><tr><th>Benutzername</th><th>Name</th><th>Rolle</th><th>Status</th><th>Letzte Anmeldung</th><th><span class="sr-only">Aktionen</span></th></tr></thead><tbody>' +
       users.map(function (u) {
-        return '<tr data-id="' + u.id + '"><td><strong>' + esc(u.username) + '</strong>' + (u.id === S.me.id ? ' <span class="tag">du</span>' : '') + '</td><td><span class="person">' + avatarHtml(u, 'avatar--sm') + '<span>' + esc(u.display_name) + '<small>' + esc(teamInfo(u).title || '') + '</small></span></span></td>' +
-          '<td>' + (u.role === 'chef' ? '<span class="tag tag--chef">Chef</span>' : 'Mitarbeiter') + '</td>' +
-          '<td>' + (!u.active ? '<span class="status status--verworfen">Gesperrt</span>' : u.must_change_password ? '<span class="status status--offen" title="Muss beim nächsten Anmelden ein eigenes Passwort wählen">Startpasswort</span>' : '<span class="status status--erledigt">Aktiv</span>') + '</td>' +
-          '<td>' + (u.last_sign_in_at ? fmtDateTime(u.last_sign_in_at) : '<span class="muted">noch nie</span>') + '</td>' +
-          '<td style="white-space:nowrap"><button type="button" class="btn btn--ghost btn--small" data-edit>Bearbeiten</button><button type="button" class="btn btn--ghost btn--small" data-pw>Passwort</button>' +
+        return '<tr data-id="' + u.id + '"><td data-label="Benutzername"><strong>' + esc(u.username) + '</strong>' + (u.id === S.me.id ? ' <span class="tag">du</span>' : '') + '</td><td><span class="person">' + avatarHtml(u, 'avatar--sm') + '<span>' + esc(u.display_name) + '<small>' + esc(teamInfo(u).title || '') + '</small></span></span></td>' +
+          '<td data-label="Rolle">' + (u.role === 'chef' ? '<span class="tag tag--chef">Chef</span>' : 'Mitarbeiter') + '</td>' +
+          '<td data-label="Status">' + (!u.active ? '<span class="status status--verworfen">Gesperrt</span>' : u.must_change_password ? '<span class="status status--offen" title="Muss beim nächsten Anmelden ein eigenes Passwort wählen">Startpasswort</span>' : '<span class="status status--erledigt">Aktiv</span>') + '</td>' +
+          '<td data-label="Letzte Anmeldung">' + (u.last_sign_in_at ? fmtDateTime(u.last_sign_in_at) : '<span class="muted">noch nie</span>') + '</td>' +
+          '<td class="td-actions"><button type="button" class="btn btn--ghost btn--small" data-edit>Bearbeiten</button><button type="button" class="btn btn--ghost btn--small" data-pw>Passwort</button>' +
           (u.id !== S.me.id ? '<button type="button" class="btn ' + (u.active ? 'btn--danger' : '') + ' btn--small" data-lock>' + (u.active ? 'Sperren' : 'Entsperren') + '</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
       '<p class="muted small" style="margin-top:14px">Passwörter werden verschlüsselt gespeichert – niemand kann sie nachsehen. Wer seins vergessen hat, bekommt hier ein neues. ' +

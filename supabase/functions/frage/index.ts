@@ -15,7 +15,7 @@ import { buildUserText, type Detail, OUTPUT_SCHEMA, rolleVon, SYSTEM } from "./p
 
 const MODEL = "claude-opus-5-5";
 // Gründlichkeit je Detailstufe: "kurz" für die schnelle Antwort auf der Baustelle, "ausfuehrlich" für Erklärungen
-const EFFORT: Record<Detail, "low" | "medium" | "high"> = { kurz: "low", ausfuehrlich: "medium" };
+const EFFORT: Record<Detail, "low" | "medium" | "high"> = { kurz: "low", ausfuehrlich: "low" }; // Test 01.12.: "medium" brauchte 20–27 s, "low" ist deutlich schneller bei gleicher Qualität
 const EXACT_MATCH_SIMILARITY = 0.85; // so gut wie dieselbe Frage wie der Titel -> Chef-Antwort ohne KI
 // Ohne KI (Demo, Tageslimit, Störung) gilt der beste Eintrag als passend, wenn die Suche ihn sicher genug findet.
 // Werte aus einem Prüfsatz mit 44 Alltagsfragen: 27 von 29 Chef-Antworten gefunden, 0 von 15 falsch angezeigt.
