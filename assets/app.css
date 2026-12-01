@@ -738,3 +738,13 @@ td .btn { margin: 2px 4px 2px 0; }
   .stats-grid .card, .card { padding: 16px; }
   input, select, textarea { font-size: 16px; }
 }
+
+/* Gespräch: Eingabeleiste weicht beim Lesen (Runterscrollen) aus */
+.askpage.is-thread .composer { transition: transform .25s ease, opacity .2s ease; will-change: transform; }
+.askpage.is-thread .composer.is-hidden { transform: translateY(calc(100% + 120px)); opacity: 0; pointer-events: none; }
+.askpage.is-thread .thread { padding-bottom: 12px; }
+@media (max-width: 640px) {
+  .askpage.is-thread .composer { padding: 8px 8px 6px; }
+  .askpage.is-thread .composer__input { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .askpage.is-thread .composer.is-hidden { transform: none; display: none; } }

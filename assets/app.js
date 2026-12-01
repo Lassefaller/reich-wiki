@@ -941,7 +941,26 @@
       $('[data-hero]', main).hidden = true;
       $('[data-start]', main).hidden = true;
       $('[data-thread-head]', main).hidden = false;
-      input.placeholder = 'Nachfrage stellen … z. B. „Und wenn danach der Druck zu niedrig ist?“';
+      input.placeholder = 'Nachfrage stellen …';
+      watchComposer();
+    }
+
+    /* Gespräch lesen: Eingabeleiste beim Runterscrollen ausblenden, beim Hochscrollen und am Ende wieder zeigen */
+    function watchComposer() {
+      var lastY = window.scrollY, ticking = false;
+      function update() {
+        ticking = false;
+        if (!document.body.contains(form)) { window.removeEventListener('scroll', onScroll); return; }
+        var y = window.scrollY, dy = y - lastY;
+        var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+        var busy = document.activeElement === input || sendBtn.disabled || photos.length;
+        if (busy || atEnd || dy < -6) form.classList.remove('is-hidden');
+        else if (dy > 6 && y > 120) form.classList.add('is-hidden');
+        if (Math.abs(dy) > 6) lastY = y;
+      }
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      input.addEventListener('focus', function () { form.classList.remove('is-hidden'); });
     }
 
     form.addEventListener('submit', async function (e) {
