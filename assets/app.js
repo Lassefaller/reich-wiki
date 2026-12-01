@@ -382,6 +382,10 @@
     newq.addEventListener('click', function (e) { if (location.hash === newq.getAttribute('href')) { e.preventDefault(); route(); } });
     renderNavBadge();
   }
+  document.addEventListener('keydown', function (e) {
+    var sh = document.querySelector('.shell.is-nav-open');
+    if (e.key === 'Escape' && sh) { setNavOpen(false); var t = document.querySelector('.menu-toggle'); if (t) t.focus(); }
+  });
   function setNavOpen(open) {
     var shell = $('.shell'); if (!shell) return;
     shell.classList.toggle('is-nav-open', open);
@@ -659,7 +663,7 @@
     return '<article class="card answer">' +
       '<span class="answer__badge answer__badge--chef">' + (chefPerson(e) ? avatarHtml(chefPerson(e), 'avatar--xs') : ICON.check) + 'Antwort ' + chefVon(e) + '</span>' +
       (askedOther ? '<p class="answer__q answer__q--tight">Deine Frage: <strong>' + esc(opts.question) + '</strong></p>' : '') +
-      '<h2 class="answer__title">' + esc(e.title) + '</h2>' + entryMeta(e) +
+      (opts.h1 ? '<h1 class="answer__title">' + esc(e.title) + '</h1>' : '<h2 class="answer__title">' + esc(e.title) + '</h2>') + entryMeta(e) +
       '<div class="prose">' + md(e.answer) + '</div>' + filesHtml(e.attachments) +
       (opts.edit && isChef() ? '<div class="item__actions"><a class="btn btn--ghost btn--small" href="#/pflegen/' + e.id + '">Bearbeiten</a></div>' : '') +
       (opts.feedback ? feedbackHtml('entry', e.id) : '') +
@@ -770,8 +774,8 @@
     main.innerHTML =
       '<div class="askpage">' +
       '<section class="hero" data-hero><h1>' + esc(greeting) + '</h1>' +
-      '<p class="hero__sub">Frag wie einen Kollegen. Steht es im Wiki, siehst du die <strong>Antwort ' + chefVon() + '</strong> schon beim Tippen. Sonst hilft die KI – und ' + chefNom() + ' ergänzt das Wiki.</p></section>' +
-      '<div class="thread-head" data-thread-head hidden><h1 class="thread-head__title">Gespräch</h1><a class="btn btn--ghost btn--small" href="#/fragen?neu=1" data-new-thread>' + ICON.plus + 'Neue Frage</a></div>' +
+      '<p class="hero__sub">Frag wie einen Kollegen – die <strong>Antwort ' + chefVon() + '</strong> erscheint schon beim Tippen.</p></section>' +
+      '<div class="thread-head" data-thread-head hidden><h2 class="thread-head__title">Gespräch</h2><a class="btn btn--ghost btn--small" href="#/fragen?neu=1" data-new-thread>' + ICON.plus + 'Neue Frage</a></div>' +
       '<div class="thread" data-thread aria-live="polite"></div>' +
       '<form class="composer" novalidate><label class="sr-only" for="ask-q">Deine Frage</label>' +
       '<textarea id="ask-q" class="composer__input" rows="1" maxlength="1000" placeholder="z. B. Heizkörper gluckert und wird oben nicht warm – was tun?"></textarea>' +
@@ -989,7 +993,7 @@
       safetyHtml(r.sicherheit, r.meister_noetig) +
       (r.fehlende_angaben ? '<p class="missing">' + ICON.info + '<span><strong>Für eine genauere Antwort fehlt:</strong> ' + esc(r.fehlende_angaben) + '</span></p>' : '') +
       sourcesHtml(r.quellen) +
-      '<p class="forwarded">' + ICON.inbox + '<span>Die Frage ist ' + chefBei() + ' gelandet. Die Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</span></p>' +
+      (isChef() ? '' : '<p class="forwarded">' + ICON.inbox + '<span>Die Frage ist ' + chefBei() + ' gelandet. Die Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</span></p>') +
       feedbackHtml('question', r.question_id) +
       followupsHtml(r.rueckfragen) +
       relatedHtml((r.related || []).filter(function (e) { return !(r.quellen || []).some(function (s) { return s.id === e.id; }); })) + '</article>';
@@ -1035,6 +1039,7 @@
       }
       hydrateFiles(result);
       bindFeedback(result);
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return { frage: q, antwort: historyText(r) };
     } catch (e) {
       clearTimeout(stepTimer);
@@ -1085,7 +1090,7 @@
     var related = [];
     try { related = (await api.search(e.title + ' ' + e.keywords, 5)).filter(function (x) { return x.id !== e.id; }).slice(0, 3); } catch (x) { /* egal */ }
     if (token !== renderToken) return;
-    main.innerHTML = '<p style="margin:0 0 16px"><a href="#/wissen">← Zurück zum Wiki</a></p>' + entryCard(e, { edit: true, related: related, feedback: true });
+    main.innerHTML = '<p style="margin:0 0 16px"><a href="#/wissen">← Zurück zum Wiki</a></p>' + entryCard(e, { edit: true, related: related, feedback: true, h1: true });
     hydrateFiles(main);
     bindFeedback(main);
   }

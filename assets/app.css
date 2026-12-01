@@ -59,7 +59,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 svg { flex: none; }
 [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 3px solid rgba(0, 62, 147, .35); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.hero :focus-visible { outline-color: #fff; }
 kbd {
   display: inline-block; min-width: 20px; padding: 1px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px;
   border-radius: 6px; background: #fff; color: var(--muted); font: 500 11.5px/1.5 var(--font-body); text-align: center;
@@ -673,6 +674,15 @@ td .btn { margin: 2px 4px 2px 0; }
   th, td { padding: 10px 12px; }
   .palette-backdrop { padding-top: 8px; }
 }
+@media (max-width: 640px) {
+  .hero { background-image: none, linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px), radial-gradient(500px 260px at 0% 0%, #12408A, transparent 70%); }
+  .sidenav a, .newq, .searchbtn { min-height: 44px; }
+  .iconbtn, .tool, .sendbtn { width: 44px; height: 44px; }
+  .seg button { min-height: 36px; padding: 4px 12px; }
+  .chip { padding: 10px 14px; }
+  .answer__meta, .item__meta, .tag, .answer__badge, .conf, .usermenu__name small, .muted.small, .small { font-size: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+.turn__answer { scroll-margin-top: 76px; }

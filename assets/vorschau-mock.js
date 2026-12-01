@@ -84,11 +84,18 @@
     druck: {
       keys: ['unter 1 bar', 'druck zu niedrig', 'druck fällt', 'nachfüllen'],
       kurz: 'Unter 1 bar: Wasser bis zum Solldruck (meist 1,5–2 bar) nachfüllen – fällt er immer wieder ab, ist irgendwo eine Undichtigkeit oder das Ausdehnungsgefäß defekt.',
-      answer: '1. **Nachfüllen:** Füllschlauch mit Wasser entlüften, an den KFE-Hahn anschließen und langsam auf den Solldruck füllen (bei Einfamilienhäusern meist **1,5–2 bar** im kalten Zustand).\n2. **Notieren**, wie viel nachgefüllt wurde.\n3. **Fällt der Druck wieder:** Sichtprüfung an Heizkörperventilen, Verschraubungen und am Sicherheitsventil (tropft es?).\n4. **Ausdehnungsgefäß prüfen** – ein defektes Gefäß führt zu starken Druckschwankungen.\n\nFür einen Azubi: Das Nachfüllen darfst du unter Anleitung machen. Die Fehlersuche bei ständigem Druckverlust übernimmt der Monteur.',
+      answer: '1. **Nachfüllen:** Füllschlauch mit Wasser entlüften, an den KFE-Hahn anschließen und langsam auf den Solldruck füllen (bei Einfamilienhäusern meist **1,5–2 bar** im kalten Zustand).\n2. **Notieren**, wie viel nachgefüllt wurde.\n3. **Fällt der Druck wieder:** Sichtprüfung an Heizkörperventilen, Verschraubungen und am Sicherheitsventil (tropft es?).\n4. **Ausdehnungsgefäß prüfen** – ein defektes Gefäß führt zu starken Druckschwankungen.\n\nDas Nachfüllen ist schnell erledigt. Fällt der Druck immer wieder, gehört die Fehlersuche in einen Kundendienst-Auftrag.',
       sicherheit: ['Nur aufbereitetes Heizungswasser nach VDI 2035 nachfüllen, wenn die Anlage das verlangt – sonst drohen Kalk- und Korrosionsschäden.'],
       rueckfragen: ['Wie prüfe ich das Ausdehnungsgefäß?', 'Warum tropft das Sicherheitsventil?'],
       meister_noetig: false, vertrauen: 'hoch', fehlende_angaben: '', quellen: [2, 1]
     }
+  };
+  AI.foerder = {
+    keys: ['förderung', 'foerderung', 'zuschuss', 'bafa', 'kfw'],
+    kurz: 'Für Wärmepumpen gibt es Zuschüsse über die Bundesförderung (BEG) – die Sätze ändern sich regelmäßig, deshalb nennen wir Kunden nie feste Prozente, sondern prüfen das im Beratungstermin.',
+    answer: 'So gehst du im Kundengespräch vor:\n\n- **Grundsätzlich:** Der Tausch einer alten Öl- oder Gasheizung gegen eine Wärmepumpe wird über die BEG bezuschusst. Je nach Einkommen, Alter der alten Heizung und Effizienz der Wärmepumpe gibt es Boni.\n- **Wichtig für den Kunden:** Der Antrag muss in der Regel **vor** der Beauftragung gestellt werden – mit einem Vertrag mit aufschiebender Bedingung.\n- **Was wir brauchen:** Typenschild der alten Heizung, Wohnfläche, Baujahr des Hauses, Heizkosten der letzten Jahre.\n- **Alternative:** Für Teilarbeiten kann der Steuerbonus für Handwerkerleistungen gelten – nicht beides für dieselbe Maßnahme.\n\nKonkrete Prozente und Höchstbeträge sagst du dem Kunden nicht zu – das klärt Sohel im Beratungstermin mit dem aktuellen Stand.',
+    sicherheit: [], rueckfragen: ['Was muss ich bei der Wärmepumpen-Beratung aufnehmen?', 'Welche Unterlagen braucht der Kunde für den Antrag?'],
+    meister_noetig: true, vertrauen: 'mittel', fehlende_angaben: '', quellen: [4]
   };
   function findAi(q) {
     q = q.toLowerCase();
@@ -122,12 +129,12 @@
     ask: async function (q, photos, opts) {
       await ready; await wait(1400);
       var follow = opts && opts.verlauf && opts.verlauf.length;
-      var hits = rank(follow ? opts.verlauf[opts.verlauf.length - 1].frage + ' ' + q : q);
+      var hitsQ = rank(q), hits = follow ? rank(opts.verlauf[opts.verlauf.length - 1].frage + ' ' + q) : hitsQ;
       var ai = findAi(q);
-      var top = hits[0];
-      if (top && top.relevanz >= (ai ? 0.75 : 0.6) && !follow) {
-        return { type: 'entry', entry: top, related: hits.slice(1, 4), via: 'suche', supplement: null, note: null, sicherheit: [], rueckfragen: [] };
-      }
+      var top = hitsQ[0];
+      function entry(t, list) { return { type: 'entry', entry: t, related: list.filter(function (x) { return x.id !== t.id; }).slice(0, 3), via: 'suche', supplement: null, note: null, sicherheit: [], rueckfragen: [] }; }
+      if (top && top.relevanz >= (ai ? 0.75 : 0.5)) return entry(top, hitsQ);
+      if (!ai && hits[0] && hits[0].relevanz >= 0.4) return entry(hits[0], hits);
       if (ai) {
         if (opts && opts.detail === 'kurz') ai = Object.assign({}, ai, { answer: ai.answer.split('\n').filter(function (l) { return /^\d\.|^- /.test(l); }).slice(0, 4).join('\n') });
         QUESTIONS.unshift({ id: ++seq, question: q, asked_by: ME.id, status: 'offen', photos: [], created_at: new Date().toISOString(), ai_answer: ai.answer });
