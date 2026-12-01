@@ -187,13 +187,41 @@ function norm(s: string) {
     .replace(/[^\p{L}\p{N}%]+/gu, " ").trim();
 }
 
-export function findDemoAnswer(question: string): string | null {
+// Zusatzangaben je Demo-Antwort (Schlüssel = erstes Stichwort): Kurzfassung, Sicherheit, Folgefragen.
+// So sieht die Demo genauso aus wie der echte Betrieb mit Claude.
+type DemoExtra = { kurz: string; sicherheit?: string[]; rueckfragen: string[]; meister?: boolean };
+const EXTRA: Record<string, DemoExtra> = {
+  "vorlauf": { kurz: "So niedrig wie möglich: Fußbodenheizung ca. 30–35 °C, Heizkörper oft 45–55 °C – danach Heizkurve und Abgleich anpassen.", rueckfragen: ["Wie stelle ich die Heizkurve richtig ein?", "Welche Heizkörper muss ich für die Wärmepumpe tauschen?", "Wie mache ich den hydraulischen Abgleich?"] },
+  "löt": { kurz: "Rohr entgraten und blank machen, Flussmittel dünn auftragen, Fitting gleichmäßig erwärmen und Lot an die Spaltkante halten.", sicherheit: ["Im Trinkwasser nur bleifreie, zugelassene Lote und Flussmittel verwenden.", "Brandschutz: Feuerlöscher und Hitzeschutzmatte bereithalten, Brandwache nach heißen Arbeiten."], rueckfragen: ["Wann muss ich hart statt weich löten?", "Welches Flussmittel für Trinkwasser?", "Wie mache ich eine Druckprüfung nach dem Löten?"] },
+  "kondensat": { kurz: "Kondensat über einen gefüllten Siphon mit Gefälle ableiten; ob eine Neutralisation nötig ist, hängt von Leistung und Satzung ab.", sicherheit: ["Leerer Siphon = Abgas kann in den Raum austreten. Siphon immer füllen und prüfen."], rueckfragen: ["Ab welcher Leistung brauche ich eine Neutralisationsbox?", "Wie oft muss der Siphon gereinigt werden?"] },
+  "hydraulisch": { kurz: "Jeder Heizkörper bekommt genau seine Wassermenge: Heizlast berechnen, Ventile voreinstellen, Pumpe anpassen, protokollieren.", rueckfragen: ["Was ist der Unterschied zwischen Verfahren A und B?", "Welche Unterlagen brauche ich für die Förderung?", "Welche Software nutzen wir für die Berechnung?"] },
+  "ausdehnungsgef": { kurz: "Vordruck im drucklosen, abgesperrten Zustand messen und auf statische Höhe/10 + 0,2–0,5 bar einstellen.", sicherheit: ["Nur bei abgesperrtem und entleertem Gefäß messen – sonst stimmt der Wert nicht und Wasser kann austreten."], rueckfragen: ["Woran erkenne ich eine kaputte Membran?", "Welcher Anlagendruck ist normal?", "Warum tropft das Sicherheitsventil?"] },
+  "sicherheitsventil": { kurz: "Das Ventil tropft, weil der Druck zu hoch ist – meist ist das Ausdehnungsgefäß defekt oder die Anlage zu voll.", sicherheit: ["Sicherheitsventil niemals blockieren oder zudrehen – es schützt vor dem Bersten der Anlage."], rueckfragen: ["Wie prüfe ich das Ausdehnungsgefäß?", "Welcher Anlagendruck ist normal?"] },
+  "kein warmwasser": { kurz: "Erst die Speichertemperatur prüfen, dann Ladepumpe/Umschaltventil, Mischer und Zirkulation.", sicherheit: ["Verbrühungsgefahr: Bei Speichertemperaturen über 60 °C am Mischer/Zapfstelle vorsichtig prüfen."], rueckfragen: ["Was ist bei Legionellen zu beachten?", "Wie prüfe ich das Umschaltventil?", "Warum ist das Warmwasser nur lauwarm?"] },
+  "geräusch": { kurz: "Gluckern = Luft, Rauschen/Pfeifen = zu viel Durchfluss, Klopfen = Dampfblasen oder Wärmedehnung – Ursache gezielt eingrenzen.", rueckfragen: ["Wie entlüfte ich einen Heizkörper?", "Wie stelle ich die Pumpe richtig ein?", "Wie mache ich den hydraulischen Abgleich?"] },
+  "kalk": { kurz: "Ab etwa 14 °dH (hart) lohnt sich Enthärtung oder Kalkschutz – vorher Wasserhärte beim Versorger oder per Test bestimmen.", rueckfragen: ["Was muss ich bei der Wartung einer Enthärtungsanlage machen?", "Welches Heizungswasser schreibt die VDI 2035 vor?"] },
+  "spülkasten": { kurz: "Meist ist die Ablaufdichtung oder das Füllventil verschlissen – Wasser abstellen, Teile prüfen und tauschen.", rueckfragen: ["Wie finde ich das passende Ersatzteil?", "Wie stelle ich die Spülmenge ein?"] },
+  "abfluss": { kurz: "Erst Siphon reinigen, dann mechanisch mit Spirale – Chemie nur im Notfall und nie mit anderen Mitteln mischen.", sicherheit: ["Rohrreiniger nie mischen und Schutzbrille/Handschuhe tragen – Verätzungsgefahr."], rueckfragen: ["Wann muss ich die Leitung spülen lassen?", "Welches Gefälle braucht eine Abwasserleitung?"] },
+  "klima tropft": { kurz: "Wasser am Innengerät kommt fast immer vom Kondensat: Ablauf verstopft, Gefälle falsch oder Pumpe defekt.", rueckfragen: ["Wie oft muss eine Klimaanlage gewartet werden?", "Wer darf eine Split-Klimaanlage befüllen?"] },
+  "evakuier": { kurz: "Kältekreis nach Druckprobe mit Stickstoff evakuieren, bis das Vakuum sicher steht – nur mit Sachkunde Kategorie I.", sicherheit: ["Arbeiten am Kältekreis nur mit F-Gase-Sachkunde (Kategorie I).", "Bei R290 (Propan): Zündquellen fernhalten, Gaswarngerät benutzen."], rueckfragen: ["Wie lange muss das Vakuum stehen?", "Wer darf eine Split-Klimaanlage befüllen?"], meister: true },
+  "förder": { kurz: "Für Wärmepumpen gibt es über die BEG Zuschüsse – Sätze und Bedingungen ändern sich, deshalb vor dem Angebot immer aktuell prüfen.", rueckfragen: ["Welche Unterlagen braucht der Kunde für den Antrag?", "Was muss ich bei der Wärmepumpen-Beratung aufnehmen?"], meister: true },
+  "durchlauferhitzer": { kurz: "Elektrische Durchlauferhitzer brauchen meist 400 V und eine eigene Absicherung – den Anschluss macht nur die Elektrofachkraft.", sicherheit: ["Elektrischer Anschluss nur durch Elektrofachkraft – Zuleitung und Absicherung vorher prüfen lassen."], rueckfragen: ["Welche Leistung braucht ein Durchlauferhitzer für die Dusche?", "Wann lohnt sich ein Untertischgerät?"], meister: true },
+  "druckprüfung": { kurz: "Mit Wasser oder ölfreier Luft/Inertgas nach DIN EN 806-4 bzw. Herstellerprotokoll prüfen und alles protokollieren.", rueckfragen: ["Welche Prüfdrücke gelten für unser Rohrsystem?", "Wie spüle ich eine neue Trinkwasserleitung?"] },
+};
+
+export type DemoResult = { answer: string; kurz: string; sicherheit: string[]; rueckfragen: string[]; meister_noetig: boolean };
+
+export function findDemoAnswer(question: string): DemoResult | null {
   const q = " " + norm(question) + " ";
-  let best: { score: number; answer: string } | null = null;
+  let best: { score: number; d: DemoAnswer } | null = null;
   for (const d of DEMO_ANSWERS) {
     let score = 0;
     for (const k of d.keywords) if (q.includes(norm(k))) score += k.length;
-    if (score > 0 && (!best || score > best.score)) best = { score, answer: d.answer };
+    if (score > 0 && (!best || score > best.score)) best = { score, d };
   }
-  return best ? best.answer : null;
+  if (!best) return null;
+  const x = EXTRA[best.d.keywords[0]];
+  return {
+    answer: best.d.answer, kurz: x?.kurz ?? "", sicherheit: x?.sicherheit ?? [], rueckfragen: x?.rueckfragen ?? [], meister_noetig: !!x?.meister,
+  };
 }

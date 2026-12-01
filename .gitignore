@@ -5,3 +5,8 @@ supabase/.env
 .env
 *.local
 Zugangsdaten*
+
+# Prüfbericht der KI (enthält nur Testfragen, wird lokal erzeugt)
+tools/ki-pruefung-bericht.md
+# Lokale Claude-Code-Einstellungen
+.claude/

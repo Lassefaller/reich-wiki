@@ -9,8 +9,18 @@ Mit einem Klick wird daraus ein Wiki-Eintrag. So wächst das Wiki mit jeder Frag
 
 1. Das Wiki durchsucht alle Einträge (Volltextsuche auf Deutsch + Ähnlichkeit des Titels).
 2. Eindeutiger Treffer → sofort die **Antwort vom Chef**, ohne KI.
-3. Sonst prüft Claude die gefundenen Einträge: Beantwortet einer die Frage, kommt dieser Eintrag.
-4. Passt keiner, antwortet Claude selbst. Die Frage wird beim Chef als „offen“ gespeichert.
+3. Sonst prüft Claude die gefundenen Einträge: Beantwortet einer die Frage, kommt dieser Eintrag (plus ggf. eine Ergänzung der KI).
+4. Passt keiner, antwortet Claude selbst – abgestimmt auf die Person (Azubi, Monteur, Büro …) und die gewählte Länge
+   (**Kurz** / **Ausführlich**), mit Kurzfassung, Schritten, Sicherheitshinweisen, Quellen aus dem Wiki und Folgefragen.
+   Die Frage wird beim Chef als „offen“ gespeichert.
+5. **Nachfragen** im selben Gespräch („und wenn danach der Druck zu niedrig ist?“) kennen den bisherigen Verlauf.
+
+Mehr zu Datenbank, Claude-Schnittstelle, Synchronisation und Verkauf an Kunden: **[ARCHITEKTUR.md](ARCHITEKTUR.md)**.
+
+## Vorschau ohne Anmeldung
+
+`vorschau.html` zeigt das Wiki mit Beispieldaten – ohne Datenbank, nichts wird gespeichert. Ideal für Kundentermine.
+`vorschau.html?rolle=mitarbeiter` zeigt die Sicht eines Azubis.
 
 ## Aufbau
 
@@ -52,6 +62,9 @@ Die Zugriffsregeln liegen in der Datenbank (Row Level Security) – die Webseite
    ```bash
    supabase db query --linked -f supabase/migrations/20261110000000_reich_wiki.sql
    supabase db query --linked -f supabase/migrations/20261111000000_verbesserungen.sql
+   supabase db query --linked -f supabase/migrations/20261111120000_ki_nutzung.sql
+   supabase db query --linked -f supabase/migrations/20261111130000_bessere_suche.sql
+   supabase db query --linked -f supabase/migrations/20261201000000_ki_hinweise.sql
    supabase db query --linked -f supabase/seed_beispiele.sql
    ```
 4. Funktionen hochladen:
@@ -64,8 +77,10 @@ Die Zugriffsregeln liegen in der Datenbank (Row Level Security) – die Webseite
 
 ## Pflege & Einstellungen
 
-- KI-Gründlichkeit, Treffer-Schwelle und Tageslimit stehen oben in `supabase/functions/frage/index.ts`
-  (`EFFORT`, `DIRECT_MATCH_SIMILARITY`, `MAX_AI_QUESTIONS_PER_DAY`).
+- KI-Gründlichkeit, Treffer-Schwellen und Tageslimit stehen oben in `supabase/functions/frage/index.ts`
+  (`EFFORT`, `EXACT_MATCH_SIMILARITY`, `MAX_AI_CALLS_PER_DAY`).
+- Die Anweisungen an Claude (Ton, Normen, Antwortaufbau, Rollen) stehen in `supabase/functions/frage/prompt.ts`.
+- Antwortqualität prüfen: `node tools/ki-pruefung.ts` mit gesetztem `ANTHROPIC_API_KEY` → Bericht in `tools/ki-pruefung-bericht.md`.
 - Neue Zugänge, Passwörter und Sperren macht der Chef direkt im Wiki unter **Zugänge**.
 - Kategorien legt der Chef beim Bearbeiten eines Eintrags an.
 

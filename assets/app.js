@@ -68,7 +68,22 @@
     camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
     up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5V20H4.5a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1zM7 10.5l3.6-6.8c.4-.8 1.4-1.1 2.2-.6.7.4 1 1.2.8 2L12.8 9H18a2 2 0 0 1 2 2.3l-1.1 6.9A2.2 2.2 0 0 1 16.7 20H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
     down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 13.5V4h2.5a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1zM17 13.5l-3.6 6.8c-.4.8-1.4 1.1-2.2.6-.7-.4-1-1.2-.8-2l.8-3.9H6a2 2 0 0 1-2-2.3l1.1-6.9A2.2 2.2 0 0 1 7.3 4H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-    eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+    eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    inbox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.2-7.2A1.5 1.5 0 0 1 7.6 4.7h8.8a1.5 1.5 0 0 1 1.4 1.1L20 13v5.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 13h4.5l1.5 2.5h4l1.5-2.5H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    history: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4M12 8v4.5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    users: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    logout: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14M10 16l-4-4 4-4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v4.5M12 15.8v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.8v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    reply: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    tool: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5zM14.5 6.5l3-3a4 4 0 0 0-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
   };
 
   /* Einfaches, sicheres Markdown: Absätze, Listen, **fett**, *kursiv*, `code`, Links */
@@ -244,7 +259,15 @@
         (data || []).forEach(function (d) { if (d.signedUrl) map[d.path] = d.signedUrl; });
         return map;
       },
-      ask: function (q, photos) { return fn('frage', { question: q, photos: photos || [] }); },
+      ask: function (q, photos, opts) {
+        opts = opts || {};
+        return fn('frage', { question: q, photos: photos || [], detail: opts.detail, funktion: opts.funktion, verlauf: opts.verlauf || [] });
+      },
+      kiHinweise: async function () {
+        return unwrap(await sb.from('ki_hinweise').select('id, hinweis, created_at, entry_id, question_id, entries(title)')
+          .eq('erledigt', false).order('created_at', { ascending: false }).limit(20));
+      },
+      kiHinweisErledigt: async function (id) { return unwrap(await sb.from('ki_hinweise').update({ erledigt: true }).eq('id', id)); },
       changeOwnPassword: function (pw) { return fn('zugaenge', { action: 'change_own_password', password: pw }); },
       rate: async function (o) {
         var r = await sb.rpc('bewerten', { p_entry: o.entry_id || null, p_question: o.question_id || null, p_helpful: !!o.helpful, p_comment: o.comment || null });
@@ -299,44 +322,117 @@
 
   /* ============================== Grundgerüst ============================== */
   function navItems() {
-    var items = [['#/fragen', 'Fragen'], ['#/wissen', 'Wissen'], ['#/meine-fragen', 'Meine Fragen']];
-    if (isChef()) items.push(['sep'], ['#/offene-fragen', 'Offene Fragen'], ['#/pflegen', 'Einträge pflegen'], ['#/statistik', 'Statistik'], ['#/zugaenge', 'Zugänge']);
+    var items = [['#/fragen', 'Fragen', ICON.chat], ['#/wissen', 'Wissen', ICON.book], ['#/meine-fragen', 'Meine Fragen', ICON.history]];
+    if (isChef()) items.push(['sep', 'Verwaltung'], ['#/offene-fragen', 'Offene Fragen', ICON.inbox], ['#/pflegen', 'Einträge pflegen', ICON.edit],
+      ['#/statistik', 'Statistik', ICON.chart], ['#/zugaenge', 'Zugänge', ICON.users]);
     return items;
   }
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   function renderShell() {
     var me = S.me;
     app.innerHTML =
-      '<header class="topbar"><div class="topbar__inner">' +
-      '<a class="brand" href="#/fragen" aria-label="Reich Wiki Startseite"><img src="assets/img/reich-logo.png" alt="Reich" width="118" height="34"><span class="brand__tag">Wiki</span></a>' +
-      '<nav class="nav" aria-label="Hauptmenü">' + navItems().map(function (i) {
-        if (i[0] === 'sep') return '<span class="nav__sep" aria-hidden="true"></span>';
-        return '<a href="' + i[0] + '" data-nav="' + i[0] + '">' + esc(i[1]) + (i[0] === '#/offene-fragen' ? '<span class="badge-count" data-open-count hidden></span>' : '') + '</a>';
-      }).join('') +
-      '<span class="nav__sep nav__mobile-only" aria-hidden="true"></span>' +
-      '<a class="nav__mobile-only" href="#/konto" data-nav="#/konto">Passwort ändern</a>' +
-      '<a class="nav__mobile-only" href="#/abmelden">Abmelden (' + esc(me.display_name) + ')</a></nav>' +
-      '<div class="usermenu"><button type="button" class="usermenu__btn" aria-expanded="false" aria-haspopup="true">' +
-      avatarHtml(me) + '<span class="usermenu__name">' + esc(me.display_name) +
-      '<small>' + esc(roleLabel(me)) + '</small></span></button>' +
-      '<div class="usermenu__panel" hidden><a href="#/konto">Passwort ändern</a><button type="button" data-logout>Abmelden</button></div></div>' +
-      '<button type="button" class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">' + ICON.menu + '</button>' +
-      '</div></header><main class="main" id="main" tabindex="-1"></main>';
+      '<div class="shell">' +
+      '<aside class="sidebar" id="sidebar" aria-label="Seitenleiste">' +
+      '<div class="sidebar__head"><a class="brand" href="#/fragen" aria-label="Reich Wiki Startseite"><img src="assets/img/reich-logo.png" alt="Reich" width="92" height="27"><span class="brand__tag">Wiki</span></a>' +
+      '<button type="button" class="iconbtn sidebar__close" data-close-nav aria-label="Menü schließen">' + ICON.close + '</button></div>' +
+      '<button type="button" class="searchbtn" data-cmdk>' + ICON.search + '<span>Suchen …</span><kbd>' + (isMac ? '⌘' : 'Strg') + ' K</kbd></button>' +
+      '<a class="newq" href="#/fragen?neu=1">' + ICON.plus + 'Neue Frage</a>' +
+      '<nav class="sidenav" aria-label="Hauptmenü">' + navItems().map(function (i) {
+        if (i[0] === 'sep') return '<p class="sidenav__label">' + esc(i[1]) + '</p>';
+        return '<a href="' + i[0] + '" data-nav="' + i[0] + '">' + i[2] + '<span>' + esc(i[1]) + '</span>' +
+          (i[0] === '#/offene-fragen' ? '<span class="badge-count" data-open-count hidden></span>' : '') + '</a>';
+      }).join('') + '</nav>' +
+      '<div class="sidebar__foot"><div class="usermenu"><button type="button" class="usermenu__btn" aria-expanded="false" aria-haspopup="true">' +
+      avatarHtml(me) + '<span class="usermenu__name">' + esc(me.display_name) + '<small>' + esc(roleLabel(me)) + '</small></span>' +
+      '<svg class="usermenu__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10l4-4 4 4M8 14l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<div class="usermenu__panel" hidden><a href="#/konto">' + ICON.lock + 'Passwort ändern</a><button type="button" data-logout>' + ICON.logout + 'Abmelden</button></div></div></div>' +
+      '</aside><div class="scrim" data-close-nav hidden></div>' +
+      '<div class="shell__body"><header class="mobilebar"><button type="button" class="iconbtn menu-toggle" aria-label="Menü öffnen" aria-controls="sidebar" aria-expanded="false">' + ICON.menu + '</button>' +
+      '<a class="brand" href="#/fragen" aria-label="Reich Wiki Startseite"><img src="assets/img/reich-logo.png" alt="Reich" width="80" height="23"><span class="brand__tag">Wiki</span></a>' +
+      '<button type="button" class="iconbtn" data-cmdk aria-label="Suchen">' + ICON.search + '</button></header>' +
+      '<main class="main" id="main" tabindex="-1"></main></div></div>';
 
-    var top = $('.topbar'), toggle = $('.menu-toggle'), ubtn = $('.usermenu__btn'), panel = $('.usermenu__panel');
-    toggle.addEventListener('click', function () {
-      var open = !top.classList.contains('is-open');
-      top.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.innerHTML = open ? ICON.close : ICON.menu;
-    });
+    var toggle = $('.menu-toggle'), ubtn = $('.usermenu__btn'), panel = $('.usermenu__panel');
+    toggle.addEventListener('click', function () { setNavOpen(true); });
+    $$('[data-close-nav]').forEach(function (b) { b.addEventListener('click', function () { setNavOpen(false); }); });
     ubtn.addEventListener('click', function (e) {
       e.stopPropagation();
       var open = panel.hidden; panel.hidden = !open; ubtn.setAttribute('aria-expanded', String(open));
     });
     document.addEventListener('click', function () { panel.hidden = true; ubtn.setAttribute('aria-expanded', 'false'); });
     $('[data-logout]').addEventListener('click', logout);
+    $$('[data-cmdk]').forEach(function (b) { b.addEventListener('click', openPalette); });
+    var newq = $('.newq');
+    newq.addEventListener('click', function (e) { if (location.hash === newq.getAttribute('href')) { e.preventDefault(); route(); } });
     renderNavBadge();
   }
+  function setNavOpen(open) {
+    var shell = $('.shell'); if (!shell) return;
+    shell.classList.toggle('is-nav-open', open);
+    $('.scrim').hidden = !open;
+    var t = $('.menu-toggle'); if (t) t.setAttribute('aria-expanded', String(open));
+    if (open) { var a = $('.sidenav a'); if (a) a.focus(); }
+  }
+
+  /* Schnellsuche (Strg+K): Wiki-Einträge finden oder direkt fragen */
+  function openPalette() {
+    if (!S.me || S.me.must_change_password || $('.palette')) return;
+    setNavOpen(false);
+    var back = document.createElement('div');
+    back.className = 'dialog-backdrop palette-backdrop';
+    back.innerHTML = '<div class="palette" role="dialog" aria-modal="true" aria-label="Suchen oder fragen">' +
+      '<div class="palette__bar">' + ICON.search + '<input class="palette__input" type="text" placeholder="Wiki durchsuchen oder Frage stellen …" aria-label="Suchbegriff" autocomplete="off"><kbd>Esc</kbd></div>' +
+      '<div class="palette__list" role="listbox" data-plist></div>' +
+      '<div class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> auswählen</span><span><kbd>Enter</kbd> öffnen</span></div></div>';
+    document.body.appendChild(back);
+    var input = $('.palette__input', back), list = $('[data-plist]', back), items = [], sel = 0, prev = document.activeElement;
+    function close() { back.remove(); document.removeEventListener('keydown', onKey, true); if (prev && prev.focus) prev.focus(); }
+    function go(i) {
+      var it = items[i]; if (!it) return; close();
+      location.hash = it.href;
+    }
+    function draw() {
+      list.innerHTML = items.map(function (it, i) {
+        return '<a class="palette__item" role="option" href="' + esc(it.href) + '" aria-selected="' + (i === sel) + '" data-i="' + i + '">' +
+          '<span class="palette__icon">' + it.icon + '</span><span class="palette__text"><strong>' + esc(it.title) + '</strong>' +
+          (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</span>' + (i === sel ? '<span class="palette__enter">↵</span>' : '') + '</a>';
+      }).join('');
+      $$('[data-i]', list).forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); go(+a.getAttribute('data-i')); });
+        a.addEventListener('mousemove', function () { var i = +a.getAttribute('data-i'); if (i !== sel) { sel = i; draw(); } });
+      });
+    }
+    function base(q) {
+      var out = [];
+      if (q) out.push({ href: '#/fragen?frage=' + encodeURIComponent(q), title: 'Fragen: „' + q + '“', sub: 'Antwort vom Chef oder von der KI', icon: ICON.chat });
+      return out;
+    }
+    function startItems() {
+      return navItems().filter(function (i) { return i[0] !== 'sep'; }).map(function (i) { return { href: i[0], title: i[1], sub: 'Gehe zu', icon: i[2] }; });
+    }
+    var search = debounce(async function (q) {
+      if (!q) { items = startItems(); sel = 0; draw(); return; }
+      var hits = [];
+      try { hits = await api.search(q, 6); } catch (e) { hits = []; }
+      if (input.value.trim() !== q) return;
+      items = base(q).concat(hits.map(function (h) { return { href: '#/wissen/' + h.id, title: h.title, sub: h.category || 'Wiki-Eintrag', icon: ICON.book }; }));
+      sel = 0; draw();
+    }, 180);
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); draw(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); draw(); }
+      else if (e.key === 'Enter') { e.preventDefault(); var q = input.value.trim(); if (items.length) go(sel); else if (q) { close(); location.hash = '#/fragen?frage=' + encodeURIComponent(q); } }
+    }
+    document.addEventListener('keydown', onKey, true);
+    back.addEventListener('click', function (e) { if (e.target === back) close(); });
+    input.addEventListener('input', function () { var q = input.value.trim(); items = base(q).concat(items.filter(function (x) { return x.icon === ICON.book; })); sel = 0; draw(); search(q); });
+    items = startItems(); draw();
+    input.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openPalette(); }
+  });
   function renderNavBadge() {
     var b = $('[data-open-count]');
     if (!b) return;
@@ -349,8 +445,7 @@
       var on = hash === target || hash.indexOf(target + '/') === 0 || hash.indexOf(target + '?') === 0;
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    var top = $('.topbar');
-    if (top && top.classList.contains('is-open')) { top.classList.remove('is-open'); $('.menu-toggle').innerHTML = ICON.menu; }
+    setNavOpen(false);
   }
   async function logout() {
     await api.signOut();
@@ -641,67 +736,91 @@
 
   /* ============================== Ansicht: Fragen ============================== */
   var SAMPLE_QUESTIONS = ['Wie entlüfte ich einen Heizkörper?', 'Was tun bei Gasgeruch?', 'Welcher Heizungsdruck ist normal?', 'Wer darf eine Klimaanlage befüllen?'];
+  var DETAIL_KEY = 'reichwiki.detail';
+  function getDetail() { try { return localStorage.getItem(DETAIL_KEY) === 'kurz' ? 'kurz' : 'ausfuehrlich'; } catch (e) { return 'ausfuehrlich'; } }
+  function setDetail(v) { try { localStorage.setItem(DETAIL_KEY, v); } catch (e) { /* egal */ } }
 
-  async function viewAsk(main, token, _x, preset) {
+  async function viewAsk(main, token) {
     document.title = 'Fragen – Reich Wiki';
     var entries = [];
     try { entries = await api.entries(); } catch (e) { entries = []; }
     if (token !== renderToken) return;
     var dn = String(S.me.display_name || '').trim();
     var generic = /^(chef|mitarbeiter\s*\d*)$/i.test(dn) || !dn;
-    var greeting = generic ? 'Hallo! Was möchtest du wissen?' : 'Hallo ' + dn.split(/\s+/)[0] + ', was möchtest du wissen?';
-    var chips = SAMPLE_QUESTIONS.slice();
-    var latest = entries.slice(0, 5);
+    var greeting = generic ? 'Was möchtest du wissen?' : 'Hallo ' + dn.split(/\s+/)[0] + ', was möchtest du wissen?';
+    var latest = entries.slice(0, 6);
+    var detail = getDetail();
 
     main.innerHTML =
-      '<div class="grid-2"><div>' +
-      '<section class="card ask"><p class="eyebrow">Reich Wiki</p><h1>' + esc(greeting) + '</h1>' +
-      '<p class="ask__sub">Stell deine Frage ganz normal. Steht die Antwort schon im Wiki, bekommst du die Antwort vom Chef. Sonst hilft dir die KI weiter, und der Chef ergänzt das Wiki.</p>' +
-      '<form class="ask__form" novalidate><div class="ask__box"><label class="sr-only" for="ask-q">Deine Frage</label>' +
-      '<textarea id="ask-q" class="ask__input" rows="1" maxlength="1000" placeholder="z. B. Wie entlüfte ich einen Heizkörper?"></textarea>' +
-      '<div class="ask__tools"><button type="button" class="tool" data-mic hidden title="Frage einsprechen – die Erkennung übernimmt der Browser">' + ICON.mic + '<span>Sprechen</span></button>' +
+      '<div class="askpage">' +
+      '<section class="hero" data-hero><p class="eyebrow">' + ICON.spark + 'Reich Wiki · Wissen aus dem Betrieb</p><h1>' + esc(greeting) + '</h1>' +
+      '<p class="hero__sub">Frag ganz normal – wie einen Kollegen. Steht es im Wiki, bekommst du die <strong>Antwort vom Chef</strong>. Sonst hilft die KI, und der Chef ergänzt das Wiki.</p></section>' +
+      '<div class="thread-head" data-thread-head hidden><h1 class="thread-head__title">Gespräch</h1><a class="btn btn--ghost btn--small" href="#/fragen?neu=1" data-new-thread>' + ICON.plus + 'Neue Frage</a></div>' +
+      '<div class="thread" data-thread aria-live="polite"></div>' +
+      '<form class="composer" novalidate><label class="sr-only" for="ask-q">Deine Frage</label>' +
+      '<textarea id="ask-q" class="composer__input" rows="1" maxlength="1000" placeholder="z. B. Heizkörper gluckert und wird oben nicht warm – was tun?"></textarea>' +
+      '<div class="ask__photos" data-photos></div>' +
+      '<div class="composer__bar"><div class="composer__tools">' +
       '<label class="tool" data-photo-label title="Bis zu ' + MAX_QUESTION_PHOTOS + ' Fotos – die KI schaut sie sich mit an">' + ICON.camera + '<span>Foto</span>' +
       '<input type="file" class="sr-only" accept="image/*" multiple data-photo-input></label>' +
+      '<button type="button" class="tool" data-mic hidden title="Frage einsprechen – die Erkennung übernimmt der Browser">' + ICON.mic + '<span>Sprechen</span></button>' +
+      '<div class="seg" role="radiogroup" aria-label="Antwort-Länge">' +
+      '<button type="button" role="radio" data-detail="kurz" aria-checked="' + (detail === 'kurz') + '" title="Nur das Nötigste – für die Baustelle">Kurz</button>' +
+      '<button type="button" role="radio" data-detail="ausfuehrlich" aria-checked="' + (detail === 'ausfuehrlich') + '" title="Mit Ursachen, Schritten und Praxistipps">Ausführlich</button></div>' +
       '<span class="ask__hint" data-tool-hint aria-live="polite"></span></div>' +
-      '<div class="ask__photos" data-photos></div></div>' +
-      '<button class="btn" type="submit">' + ICON.send + 'Frage stellen</button></form>' +
-      '<div class="chips" aria-label="Beispielfragen">' + chips.map(function (c) { return '<button type="button" class="chip" data-chip>' + esc(c) + '</button>'; }).join('') + '</div>' +
-      '<div data-suggest></div></section>' +
-      '<div class="result" data-result aria-live="polite"></div></div>' +
-      '<aside class="side stack"><section class="card"><h2>Neu im Wiki</h2><div class="list">' +
-      (latest.length ? latest.map(function (e) { return '<a class="item" href="#/wissen/' + e.id + '"><h3 class="item__title">' + esc(e.title) + '</h3><div class="item__meta"><span>' + esc(catName(e.category_id)) + '</span></div></a>'; }).join('')
-        : '<p class="muted">Noch keine Einträge.</p>') +
-      '</div></section><section class="card"><h2>Kategorien</h2><div class="cat-list">' +
-      S.categories.map(function (c) { return '<a class="chip" href="#/wissen?kat=' + c.id + '">' + esc(c.name) + '</a>'; }).join('') +
-      '</div></section></aside></div>';
+      '<button class="sendbtn" type="submit" aria-label="Frage stellen" title="Frage stellen (Enter)">' + ICON.send + '</button></div>' +
+      '<div data-suggest></div></form>' +
+      '<p class="composer__foot muted small" data-foot>Enter = senden · Umschalt+Enter = neue Zeile · KI-Antworten sind als „nicht vom Chef geprüft“ markiert</p>' +
+      '<div class="start" data-start>' +
+      '<div class="chips chips--center" aria-label="Beispielfragen">' + SAMPLE_QUESTIONS.map(function (c) { return '<button type="button" class="chip" data-chip>' + esc(c) + '</button>'; }).join('') + '</div>' +
+      '<div class="start__grid"><section><h2 class="section-h">Neu im Wiki</h2><div class="minilist">' +
+      (latest.length ? latest.map(function (e) {
+        return '<a class="minilist__item" href="#/wissen/' + e.id + '">' + ICON.book + '<span><strong>' + esc(e.title) + '</strong><small>' + esc(catName(e.category_id)) + ' · ' + fmtDate(e.updated_at) + '</small></span></a>';
+      }).join('') : '<p class="muted">Noch keine Einträge.</p>') + '</div></section>' +
+      '<section><h2 class="section-h">Themen</h2><div class="topics">' +
+      S.categories.map(function (c) {
+        var n = entries.filter(function (e) { return e.category_id === c.id; }).length;
+        return '<a class="topic" href="#/wissen?kat=' + c.id + '"><span>' + esc(c.name) + '</span><small>' + n + '</small></a>';
+      }).join('') + '</div></section></div></div></div>';
 
-    var form = $('form', main), input = $('#ask-q', main), suggest = $('[data-suggest]', main), result = $('[data-result]', main);
+    var form = $('form', main), input = $('#ask-q', main), suggest = $('[data-suggest]', main), thread = $('[data-thread]', main);
+    var sendBtn = $('button[type=submit]', form);
+    var history = []; // [{frage, antwort}] für Nachfragen
     function autosize() {
       input.style.height = 'auto';
-      var needed = input.scrollHeight + 4; // + Rahmen
-      input.style.height = Math.min(220, needed) + 'px';
-      input.style.overflowY = needed > 220 ? 'auto' : 'hidden';
+      var needed = input.scrollHeight + 2;
+      input.style.height = Math.min(200, needed) + 'px';
+      input.style.overflowY = needed > 200 ? 'auto' : 'hidden';
     }
     input.addEventListener('input', autosize);
-    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+
+    $$('[data-detail]', main).forEach(function (b) {
+      b.addEventListener('click', function () {
+        detail = b.getAttribute('data-detail'); setDetail(detail);
+        $$('[data-detail]', main).forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
+      });
+    });
+    var nt = $('[data-new-thread]', main);
+    nt.addEventListener('click', function (e) { if (location.hash === nt.getAttribute('href')) { e.preventDefault(); route(); } });
 
     var asked = false; // nach dem Absenden keine Vorschläge mehr einblenden, bis neu getippt wird
     var lookup = debounce(async function (q) {
-      if (asked) return;
+      if (asked || history.length) { suggest.innerHTML = ''; return; }
       if (q.length < 4) { suggest.innerHTML = ''; return; }
       try {
         var hits = (await api.search(q, 4)).filter(function (h) { return (h.relevanz || 0) >= 0.5 || h.score > 0.1; });
         if (asked || input.value.trim() !== q) return;
-        suggest.innerHTML = hits.length ? '<div class="suggest"><div class="suggest__head">Direkt im Wiki gefunden</div>' + hits.map(function (h) {
+        suggest.innerHTML = hits.length ? '<div class="suggest"><div class="suggest__head">' + ICON.book + 'Steht schon im Wiki</div>' + hits.map(function (h) {
           return '<a href="#/wissen/' + h.id + '"><span>' + esc(h.title) + '</span><small>' + esc(h.category || '') + '</small></a>';
         }).join('') + '</div>' : '';
       } catch (e) { suggest.innerHTML = ''; }
     }, 350);
     input.addEventListener('input', function (e) { if (e.isTrusted !== false) asked = false; lookup(input.value.trim()); });
 
-    $$('[data-chip]', main).forEach(function (b) {
-      b.addEventListener('click', function () { input.value = b.textContent; autosize(); form.requestSubmit(); });
-    });
+    function ask(text) { input.value = text; autosize(); form.requestSubmit(); }
+    $$('[data-chip]', main).forEach(function (b) { b.addEventListener('click', function () { ask(b.textContent); }); });
+
     /* Fotos zur Frage (max. 3) */
     var photos = [];
     var photoBox = $('[data-photos]', main), photoInput = $('[data-photo-input]', main), photoLabel = $('[data-photo-label]', main), hint = $('[data-tool-hint]', main);
@@ -759,44 +878,108 @@
       });
     }
 
-    form.addEventListener('submit', function (e) {
+    function enterThreadMode() {
+      if (main.querySelector('.askpage.is-thread')) return;
+      $('.askpage', main).classList.add('is-thread');
+      $('[data-hero]', main).hidden = true;
+      $('[data-start]', main).hidden = true;
+      $('[data-thread-head]', main).hidden = false;
+      input.placeholder = 'Nachfrage stellen … z. B. „Und wenn danach der Druck zu niedrig ist?“';
+    }
+
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      if ($('button[type=submit]', form).disabled) return; // läuft schon – nicht doppelt fragen
+      if (sendBtn.disabled) return; // läuft schon – nicht doppelt fragen
       if (rec) rec.stop();
       var q = input.value.trim().replace(/\s+/g, ' ');
       if (q.length < 3) { input.focus(); if (photos.length) toast('Bitte schreib kurz dazu, was du zum Foto wissen möchtest.'); return; }
       asked = true;
       suggest.innerHTML = '';
       var sent = photos.slice(); photos = []; renderPhotos();
-      runAsk(q, result, $('button[type=submit]', form), sent);
+      input.value = ''; autosize();
+      enterThreadMode();
+      var turn = document.createElement('div');
+      turn.className = 'turn';
+      thread.appendChild(turn);
+      var res = await runAsk(q, turn, sendBtn, sent, { detail: detail, verlauf: history.slice(-3) });
+      if (res) history.push(res);
+      $$('[data-followup]', turn).forEach(function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-followup')); }); });
+      if (window.innerWidth > 720) input.focus();
     });
     var pre = query().frage;
-    if (pre) { input.value = pre; autosize(); form.requestSubmit(); } else { input.focus(); }
+    if (pre) ask(pre); else input.focus();
   }
 
-  async function runAsk(q, result, btn, photos) {
+  /* Verlauf für Nachfragen: knapper Text der letzten Antwort */
+  function historyText(r) {
+    if (r.type === 'entry') return ('Antwort vom Chef („' + r.entry.title + '“): ' + r.entry.answer + (r.supplement ? '\nErgänzung der KI: ' + r.supplement : '')).slice(0, 2500);
+    if (r.type === 'ai') return ((r.kurz ? r.kurz + '\n' : '') + r.answer).slice(0, 2500);
+    return 'Keine Antwort im Wiki.';
+  }
+
+  function safetyHtml(list, meister) {
+    var out = '';
+    if (meister) out += '<p class="pill pill--warn">' + ICON.tool + 'Nur für Fachkräfte mit Berechtigung – im Zweifel den Meister fragen</p>';
+    if (list && list.length) {
+      out += '<aside class="safety" aria-label="Sicherheitshinweise"><p class="safety__title">' + ICON.shield + 'Sicherheit</p><ul>' +
+        list.map(function (s) { return '<li>' + inline(esc(s)) + '</li>'; }).join('') + '</ul></aside>';
+    }
+    return out;
+  }
+  function followupsHtml(list) {
+    if (!list || !list.length) return '';
+    return '<div class="followups"><p class="followups__label">Weiterfragen</p>' + list.map(function (f) {
+      return '<button type="button" class="followup" data-followup="' + esc(f) + '">' + ICON.reply + '<span>' + esc(f) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function sourcesHtml(list) {
+    if (!list || !list.length) return '';
+    return '<div class="sources"><span class="sources__label">Grundlage aus dem Wiki</span>' + list.map(function (s, i) {
+      return '<a class="source" href="#/wissen/' + s.id + '"><span class="source__n">' + (i + 1) + '</span>' + esc(s.title) + '</a>';
+    }).join('') + '</div>';
+  }
+  var CONF_TEXT = { hoch: 'gesichertes Fachwissen', mittel: 'abhängig von Gerät/Hersteller', niedrig: 'unsicher – bitte prüfen' };
+
+  function aiAnswerHtml(r, thumbs) {
+    var conf = CONF_TEXT[r.vertrauen] ? '<span class="conf conf--' + r.vertrauen + '" title="Wie sicher sich die KI ist">' + esc(CONF_TEXT[r.vertrauen]) + '</span>' : '';
+    return '<article class="card answer answer--ai"><header class="answer__head"><span class="answer__badge answer__badge--ai">' + ICON.spark +
+      (r.demo ? 'Demo-KI · vorbereitet, nicht vom Chef geprüft' : 'KI-Antwort · nicht vom Chef geprüft') + '</span>' + conf + '</header>' +
+      (thumbs || '') +
+      (r.kurz ? '<div class="tldr"><p class="tldr__label">Kurz gesagt</p><p class="tldr__text">' + inline(esc(r.kurz)) + '</p></div>' : '') +
+      '<div class="prose">' + md(r.answer) + '</div>' +
+      safetyHtml(r.sicherheit, r.meister_noetig) +
+      (r.fehlende_angaben ? '<p class="missing">' + ICON.info + '<span><strong>Für eine genauere Antwort fehlt:</strong> ' + esc(r.fehlende_angaben) + '</span></p>' : '') +
+      sourcesHtml(r.quellen) +
+      '<p class="forwarded">' + ICON.inbox + '<span>Die Frage ist beim Chef gelandet. Seine Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</span></p>' +
+      feedbackHtml('question', r.question_id) +
+      followupsHtml(r.rueckfragen) +
+      relatedHtml((r.related || []).filter(function (e) { return !(r.quellen || []).some(function (s) { return s.id === e.id; }); })) + '</article>';
+  }
+
+  async function runAsk(q, turn, btn, photos, opts) {
     photos = photos || [];
     btn.disabled = true;
-    result.innerHTML = '<div class="card thinking"><span class="spinner" aria-hidden="true"></span><div><strong data-step>' + (photos.length ? 'Fotos werden hochgeladen …' : 'Ich suche im Wiki …') + '</strong><div class="muted small">Das dauert meist nur ein paar Sekunden.</div></div></div>';
+    var localThumbs = photos.length ? '<div class="qphotos">' + photos.map(function (p, i) { return '<span class="qphoto"><img src="' + p.url + '" alt="Foto ' + (i + 1) + ' zu deiner Frage"></span>'; }).join('') + '</div>' : '';
+    turn.innerHTML = '<div class="bubble"><div class="bubble__who">' + avatarHtml(S.me, 'avatar--xs') + '<span>Du</span>' +
+      (opts.verlauf && opts.verlauf.length ? '<span class="tag">Nachfrage</span>' : '') + '</div><p class="bubble__text">' + esc(q) + '</p>' + localThumbs + '</div>' +
+      '<div class="turn__answer"><div class="card thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div><strong data-step>' +
+      (photos.length ? 'Fotos werden hochgeladen …' : 'Ich suche im Wiki …') + '</strong><div class="muted small">Das dauert meist nur ein paar Sekunden.</div></div></div></div>';
+    turn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var result = $('.turn__answer', turn);
     var stepTimer = null, paths = [];
     function step(text) { var s = $('[data-step]', result); if (s) s.textContent = text; }
-    var localThumbs = photos.length ? '<div class="qphotos">' + photos.map(function (p, i) { return '<span class="qphoto"><img src="' + p.url + '" alt="Foto ' + (i + 1) + ' zu deiner Frage"></span>'; }).join('') + '</div>' : '';
     try {
       for (var i = 0; i < photos.length; i++) paths.push(await api.uploadQuestionPhoto(photos[i].file, S.me.id));
       if (photos.length) step('Die KI schaut sich die Fotos an …');
-      stepTimer = setTimeout(function () { step(photos.length ? 'Die KI schaut sich die Fotos an und formuliert eine Antwort …' : 'Die KI prüft das Wiki und formuliert eine Antwort …'); }, 1800);
-      var r = await api.ask(q, paths);
+      stepTimer = setTimeout(function () { step(photos.length ? 'Die KI wertet die Fotos aus und formuliert eine Antwort …' : 'Die KI prüft das Wiki und formuliert eine Antwort …'); }, 1600);
+      var r = await api.ask(q, paths, { detail: opts.detail, funktion: teamInfo(S.me).title || '', verlauf: opts.verlauf });
       clearTimeout(stepTimer);
       if (r.type === 'entry') {
         // Chef-Antwort zuerst, die KI ergänzt nur darunter
-        result.innerHTML = entryCard(r.entry, { related: r.related, edit: true, feedback: true, question: q }) + supplementHtml(r, localThumbs);
+        result.innerHTML = entryCard(r.entry, { related: r.related, edit: true, feedback: true, question: q }) + supplementHtml(r, '') +
+          (safetyHtml(r.sicherheit, r.meister_noetig) || r.rueckfragen && r.rueckfragen.length ? '<div class="answer-after">' + safetyHtml(r.sicherheit, r.meister_noetig) + followupsHtml(r.rueckfragen) + '</div>' : '');
       } else if (r.type === 'ai') {
-        result.innerHTML = '<article class="card answer"><span class="answer__badge answer__badge--ai">' + ICON.spark + (r.demo ? 'Demo-KI-Antwort · vorbereitet, nicht vom Chef geprüft' : 'KI-Antwort · noch nicht vom Chef geprüft') + '</span>' +
-          '<p class="answer__q">Deine Frage: <strong>' + esc(q) + '</strong></p>' + localThumbs +
-          '<div class="prose">' + md(r.answer) + '</div>' +
-          '<p class="alert alert--info" style="margin-top:20px">Deine Frage ist beim Chef gelandet. Sobald er sie beantwortet hat, findest du seine Antwort unter <a href="#/meine-fragen">Meine Fragen</a>. Im Zweifel immer den Meister fragen.</p>' +
-          feedbackHtml('question', r.question_id) +
-          relatedHtml(r.related) + '</article>';
+        result.innerHTML = aiAnswerHtml(r, '');
         refreshOpenCount();
       } else {
         var why = {
@@ -806,19 +989,20 @@
           ki_fehler: 'Die KI ist gerade nicht erreichbar.',
           ki_abgelehnt: 'Die KI kann diese Frage nicht beantworten.'
         }[r.reason] || '';
-        result.innerHTML = '<article class="card answer"><span class="answer__badge answer__badge--ai">Noch keine Antwort</span>' +
-          '<p class="answer__q">Deine Frage: <strong>' + esc(q) + '</strong></p>' + localThumbs +
-          '<p>Dazu steht noch nichts im Wiki. ' + esc(why) + ' <strong>Deine Frage wurde an den Chef weitergeleitet.</strong> Seine Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</p>' +
+        result.innerHTML = '<article class="card answer"><header class="answer__head"><span class="answer__badge answer__badge--none">' + ICON.inbox + 'An den Chef weitergeleitet</span></header>' +
+          '<p>Dazu steht noch nichts im Wiki. ' + esc(why) + ' <strong>Deine Frage ist beim Chef gelandet.</strong> Seine Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</p>' +
           relatedHtml(r.related) + '</article>';
         refreshOpenCount();
       }
       hydrateFiles(result);
       bindFeedback(result);
+      return { frage: q, antwort: historyText(r) };
     } catch (e) {
       clearTimeout(stepTimer);
       if (paths.length) api.removeQuestionPhotos(paths).catch(function () { /* egal */ });
-      if (e && e.code === 'passwort_aendern' && S.me) { S.me.must_change_password = true; renderFirstPassword(); return; }
+      if (e && e.code === 'passwort_aendern' && S.me) { S.me.must_change_password = true; renderFirstPassword(); return null; }
       result.innerHTML = '<div class="alert alert--error">' + esc(errText(e)) + '</div>';
+      return null;
     } finally {
       btn.disabled = false;
     }
@@ -1294,7 +1478,27 @@
       }).join('') + '</div>' : '') +
       ((s.hinweise || []).length ? '<h3 class="stats-h3">Neueste Hinweise</h3><ul class="hints">' + s.hinweise.map(function (h) {
         return '<li><p class="hints__text">„' + esc(h.comment) + '“</p><p class="muted small">zu: ' + (h.entry_id ? '<a href="#/wissen/' + h.entry_id + '">' + esc(h.titel) + '</a>' : esc(h.titel)) + ' · ' + fmtDate(h.updated_at) + '</p></li>';
-      }).join('') + '</ul>' : '') + '</section>';
+      }).join('') + '</ul>' : '') + '</section><div data-ki-hints></div>';
+
+    // Hinweise der KI zu Einträgen (z. B. veraltet) – nur sichtbar, wenn es welche gibt
+    var hints = [];
+    try { hints = await api.kiHinweise(); } catch (e) { hints = []; }
+    if (token !== renderToken || !hints.length) return;
+    var box = $('[data-ki-hints]', main);
+    box.innerHTML = '<section class="card" style="margin-top:24px"><h2 class="stats-h">' + ICON.spark + ' Hinweise der KI zu deinen Einträgen</h2>' +
+      '<p class="muted small" style="margin:-4px 0 14px">Die KI hat beim Antworten etwas bemerkt, das du prüfen solltest. Das Team sieht diese Hinweise nicht.</p><ul class="hints">' +
+      hints.map(function (h) {
+        var t = h.entries && h.entries.title;
+        return '<li data-hint="' + h.id + '"><p class="hints__text">' + esc(h.hinweis) + '</p><p class="muted small">' +
+          (h.entry_id ? 'zu: <a href="#/pflegen/' + h.entry_id + '">' + esc(t || 'Eintrag') + '</a> · ' : '') + fmtDate(h.created_at) +
+          ' · <button type="button" class="linkbtn" data-hint-done>Erledigt</button></p></li>';
+      }).join('') + '</ul></section>';
+    $$('[data-hint-done]', box).forEach(function (b) {
+      b.addEventListener('click', async function () {
+        var li = b.closest('[data-hint]');
+        try { await api.kiHinweisErledigt(+li.getAttribute('data-hint')); li.remove(); toast('Als erledigt markiert'); } catch (x) { toast(errText(x)); }
+      });
+    });
   }
 
   /* ============================== Ansicht: Konto ============================== */
