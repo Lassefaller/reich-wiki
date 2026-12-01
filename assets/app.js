@@ -945,22 +945,26 @@
       watchComposer();
     }
 
-    /* Gespräch lesen: Eingabeleiste beim Runterscrollen ausblenden, beim Hochscrollen und am Ende wieder zeigen */
+    /* Gespräch lesen: Runterscrollen blendet die Eingabeleiste aus (auch am Ende), Hochscrollen holt sie zurück.
+       Das „Gummiband“ am iPhone (Scrollen über das Ende hinaus) zählt nicht als Hochscrollen. */
     function watchComposer() {
-      var lastY = window.scrollY, ticking = false;
+      var lastY = window.scrollY, ticking = false, hidden = false;
+      function setHidden(h) { if (h !== hidden) { hidden = h; form.classList.toggle('is-hidden', h); } }
       function update() {
         ticking = false;
         if (!document.body.contains(form)) { window.removeEventListener('scroll', onScroll); return; }
-        var y = window.scrollY, dy = y - lastY;
-        var atEnd = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
-        var busy = document.activeElement === input || sendBtn.disabled || photos.length;
-        if (busy || atEnd || dy < -6) form.classList.remove('is-hidden');
-        else if (dy > 6 && y > 120) form.classList.add('is-hidden');
-        if (Math.abs(dy) > 6) lastY = y;
+        var y = window.scrollY, maxY = document.documentElement.scrollHeight - window.innerHeight;
+        if (y < 0 || y > maxY + 1) return; // Gummiband: ignorieren
+        var dy = y - lastY;
+        if (Math.abs(dy) < 8) return; // kleine Zitterbewegungen ignorieren
+        lastY = y;
+        if (document.activeElement === input || sendBtn.disabled) { setHidden(false); return; }
+        if (dy > 0 && y > 80) setHidden(true);
+        else if (dy < 0) setHidden(false);
       }
       function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
       window.addEventListener('scroll', onScroll, { passive: true });
-      input.addEventListener('focus', function () { form.classList.remove('is-hidden'); });
+      input.addEventListener('focus', function () { setHidden(false); });
     }
 
     form.addEventListener('submit', async function (e) {
