@@ -123,7 +123,7 @@ Deno.serve(async (req) => {
   const chefText = isFollowUp ? `${question}\n\n(Nachfrage zu: „${history[history.length - 1].frage}“)` : question;
   const storeQuestion = async (aiAnswer: string | null) => {
     const { data, error } = await admin.from("questions")
-      .insert({ question: chefText.slice(0, 1200), asked_by: user.id, ai_answer: aiAnswer, photos: photoPaths }).select("id").single();
+      .insert({ question: chefText.slice(0, 1000), asked_by: user.id, ai_answer: aiAnswer, photos: photoPaths }).select("id").single();
     if (error) console.error("questions insert", error);
     return data?.id ?? null;
   };
