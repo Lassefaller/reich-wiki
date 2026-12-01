@@ -112,7 +112,7 @@ export type PromptEntry = {
 /** Baut den Nachrichtentext für Claude: Wiki-Einträge, Verlauf, Person, Detailstufe, Frage. */
 export function buildUserText(o: {
   candidates: PromptEntry[]; history: { frage: string; antwort: string }[]; rolle: keyof typeof ROLLEN_HINWEIS;
-  funktion: string; detail: Detail; photoCount: number; question: string;
+  funktion: string; detail: Detail; photoCount: number; question: string; namen?: { frager?: string; chef?: string };
 }) {
   const wiki = o.candidates.length
     ? o.candidates.map((e) =>
@@ -123,7 +123,9 @@ export function buildUserText(o: {
     ? `<verlauf>\n${o.history.map((t, i) => `<runde nr="${i + 1}">\n<frage>${xml(t.frage)}</frage>\n<antwort>${xml(t.antwort)}</antwort>\n</runde>`).join("\n")}\n</verlauf>\n\n`
     : "";
   return `<wiki_eintraege>\n${wiki}\n</wiki_eintraege>\n\n` + verlauf +
-    `<person>${ROLLEN_HINWEIS[o.rolle]}${o.funktion ? ` Funktion laut Team-Liste: ${xml(o.funktion)}.` : ""}</person>\n` +
+    `<person>${ROLLEN_HINWEIS[o.rolle]}${o.funktion ? ` Funktion laut Team-Liste: ${xml(o.funktion)}.` : ""}` +
+    `${o.namen?.frager ? ` Die Person heißt ${xml(o.namen.frager)} – sprich sie ab und zu mit Vornamen an.` : ""}` +
+    `${o.namen?.chef ? ` Der Chef heißt ${xml(o.namen.chef)}: Schreib „frag ${xml(o.namen.chef)}“ statt „frag den Chef“.` : ""}</person>\n` +
     `<detailstufe>${DETAIL_HINWEIS[o.detail]}</detailstufe>\n` +
     (o.photoCount ? `<fotos>${o.photoCount} Foto(s) vom Mitarbeiter – siehe oben</fotos>\n` : "") +
     `\n<frage>\n${xml(o.question)}\n</frage>`;

@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
   const { data: userData } = await admin.auth.getUser(token);
   const user = userData?.user;
   if (!user) return json({ error: "nicht_angemeldet" }, 401);
-  const { data: profile } = await admin.from("profiles").select("id, active, role, must_change_password").eq("id", user.id).maybeSingle();
+  const { data: profile } = await admin.from("profiles").select("id, active, role, must_change_password, display_name").eq("id", user.id).maybeSingle();
   if (!profile?.active) return json({ error: "zugang_gesperrt" }, 403);
   if (profile.must_change_password) return json({ error: "passwort_aendern" }, 403);
 
@@ -108,6 +108,10 @@ Deno.serve(async (req) => {
   const hasPhotos = photoPaths.length > 0;
   const isFollowUp = history.length > 0;
   const rolle = rolleVon(profile.role, funktion);
+  // Namen für die Antwort: „frag Sohel“ statt „frag den Chef“
+  const { data: chefs } = await admin.from("profiles").select("display_name").eq("role", "chef").eq("active", true).order("created_at").limit(1);
+  const vorname = (n?: string | null) => (n ?? "").trim().split(/\s+/)[0] || "";
+  const namen = { frager: vorname(profile.display_name), chef: vorname(chefs?.[0]?.display_name) };
 
   const log = async (result: "wiki" | "ki" | "keine", entry?: Entry | null, questionId?: number | null) => {
     const { error } = await admin.from("ask_log").insert({
@@ -204,7 +208,7 @@ Deno.serve(async (req) => {
   }
 
   // 3) Claude fragen
-  const text = buildUserText({ candidates, history, rolle, funktion, detail, photoCount: images.length, question });
+  const text = buildUserText({ candidates, history, rolle, funktion, detail, photoCount: images.length, question, namen });
 
   try {
     const client = new Anthropic({ apiKey });

@@ -39,7 +39,7 @@
       'Invalid login credentials': 'Benutzername oder Passwort stimmt nicht.',
       nicht_angemeldet: 'Bitte melde dich erneut an.',
       zugang_gesperrt: 'Dein Zugang ist gesperrt. Bitte wende dich an den Chef.',
-      nur_chef: 'Das darf nur der Chef.',
+      nur_chef: 'Das darf nur ' + chefNom() + '.',
       frage_zu_kurz: 'Bitte formuliere deine Frage etwas ausführlicher.',
       benutzername_ungueltig: 'Benutzername: 3–32 Zeichen, nur Kleinbuchstaben, Zahlen, Punkt, Minus oder Unterstrich.',
       benutzername_vergeben: 'Dieser Benutzername ist schon vergeben.',
@@ -313,6 +313,22 @@
   }
   function roleLabel(p) { return teamInfo(p).title || (p && p.role === 'chef' ? 'Chef' : 'Mitarbeiter'); }
   function personName(id) { var p = S.people[id]; return p ? p.display_name : 'Ehemaliger Zugang'; }
+  /* Namen statt „Chef“: Wer hat die Antwort geschrieben? Sonst der (erste aktive) Chef-Zugang. */
+  function firstName(p) {
+    var n = String((p && p.display_name) || '').trim().split(/\s+/)[0];
+    return n && !/^(chef|mitarbeiter\d*)$/i.test(n) ? n : '';
+  }
+  function chefPerson(e) {
+    var p = e && (S.people[e.updated_by] || S.people[e.created_by]);
+    if (p && p.role === 'chef') return p;
+    var all = Object.keys(S.people).map(function (k) { return S.people[k]; });
+    return all.filter(function (x) { return x.role === 'chef' && x.active !== false; })[0] || null;
+  }
+  function chefVon(e) { var n = firstName(chefPerson(e)); return n ? 'von ' + n : 'vom Chef'; }
+  function chefBei(e) { var n = firstName(chefPerson(e)); return n ? 'bei ' + n : 'beim Chef'; }
+  function chefAkk(e) { return firstName(chefPerson(e)) || 'den Chef'; }
+  function chefNom(cap, e) { return firstName(chefPerson(e)) || (cap ? 'Der Chef' : 'der Chef'); }
+  function myFirst() { return firstName(S.me) || 'Du'; }
   async function loadPeople() { try { (await api.profiles()).forEach(function (p) { S.people[p.id] = p; }); } catch (e) { /* optional */ } }
   async function loadCategories() { S.categories = await api.categories(); }
   async function refreshOpenCount() {
@@ -404,7 +420,7 @@
     }
     function base(q) {
       var out = [];
-      if (q) out.push({ href: '#/fragen?frage=' + encodeURIComponent(q), title: 'Fragen: „' + q + '“', sub: 'Antwort vom Chef oder von der KI', icon: ICON.chat });
+      if (q) out.push({ href: '#/fragen?frage=' + encodeURIComponent(q), title: 'Fragen: „' + q + '“', sub: 'Antwort ' + chefVon() + ' oder von der KI', icon: ICON.chat });
       return out;
     }
     function startItems() {
@@ -641,7 +657,7 @@
     opts = opts || {};
     var askedOther = opts.question && plainText(opts.question) !== plainText(e.title);
     return '<article class="card answer">' +
-      '<span class="answer__badge answer__badge--chef">' + ICON.check + 'Antwort vom Chef</span>' +
+      '<span class="answer__badge answer__badge--chef">' + (chefPerson(e) ? avatarHtml(chefPerson(e), 'avatar--xs') : ICON.check) + 'Antwort ' + chefVon(e) + '</span>' +
       (askedOther ? '<p class="answer__q answer__q--tight">Deine Frage: <strong>' + esc(opts.question) + '</strong></p>' : '') +
       '<h2 class="answer__title">' + esc(e.title) + '</h2>' + entryMeta(e) +
       '<div class="prose">' + md(e.answer) + '</div>' + filesHtml(e.attachments) +
@@ -654,15 +670,15 @@
   function supplementHtml(r, thumbs) {
     if (r.supplement) {
       return '<article class="card answer answer--extra"><span class="answer__badge answer__badge--ai">' + ICON.spark +
-        (r.supplement_demo ? 'Ergänzung der Demo-KI · nicht vom Chef geprüft' : 'Ergänzung der KI · nicht vom Chef geprüft') + '</span>' +
+        (r.supplement_demo ? 'Ergänzung der Demo-KI · nicht ' + chefVon() + ' geprüft' : 'Ergänzung der KI · nicht ' + chefVon() + ' geprüft') + '</span>' +
         (thumbs || '') + '<div class="prose answer__extra-text">' + md(r.supplement) + '</div>' +
-        '<p class="muted small answer__extra-foot">Die Antwort vom Chef oben hat Vorrang. Im Zweifel den Meister fragen.</p></article>';
+        '<p class="muted small answer__extra-foot">Die Antwort ' + chefVon() + ' oben hat Vorrang. Im Zweifel den Meister fragen.</p></article>';
     }
     var note = {
-      ki_demo: 'Im Demo-Betrieb ergänzt die KI nur ausgewählte Themen. Im echten Betrieb steht hier ein Hinweis der KI, wenn sie zur Chef-Antwort etwas zu ergänzen hat.',
-      fotos_demo: 'Deine Fotos wertet die KI erst im echten Betrieb aus. Bis dahin gilt die Antwort vom Chef.',
-      tageslimit: 'Die KI pausiert für heute – es gilt die Antwort vom Chef.',
-      ki_fehler: 'Die KI ist gerade nicht erreichbar – es gilt die Antwort vom Chef.'
+      ki_demo: 'Im Demo-Betrieb ergänzt die KI nur ausgewählte Themen. Im echten Betrieb steht hier ein Hinweis der KI, wenn sie zur Antwort ' + chefVon() + ' etwas zu ergänzen hat.',
+      fotos_demo: 'Deine Fotos wertet die KI erst im echten Betrieb aus. Bis dahin gilt die Antwort ' + chefVon() + '.',
+      tageslimit: 'Die KI pausiert für heute – es gilt die Antwort ' + chefVon() + '.',
+      ki_fehler: 'Die KI ist gerade nicht erreichbar – es gilt die Antwort ' + chefVon() + '.'
     }[r.note];
     return note ? '<p class="answer-note">' + ICON.spark + '<span>' + esc(note) + '</span></p>' : '';
   }
@@ -704,7 +720,7 @@
         var text = $('textarea', more).value.trim(), btn = $('button', more);
         if (!text) { thanks('Danke für deine Rückmeldung!'); return; }
         btn.disabled = true;
-        try { await send(false, text); thanks('Danke! Der Chef sieht deinen Hinweis.'); }
+        try { await send(false, text); thanks('Danke! ' + chefNom(true) + ' sieht deinen Hinweis.'); }
         catch (x) { toast(errText(x)); btn.disabled = false; }
       });
     });
@@ -753,8 +769,8 @@
 
     main.innerHTML =
       '<div class="askpage">' +
-      '<section class="hero" data-hero><p class="eyebrow">' + ICON.spark + 'Reich Wiki · Wissen aus dem Betrieb</p><h1>' + esc(greeting) + '</h1>' +
-      '<p class="hero__sub">Frag ganz normal – wie einen Kollegen. Steht es im Wiki, bekommst du die <strong>Antwort vom Chef</strong>. Sonst hilft die KI, und der Chef ergänzt das Wiki.</p></section>' +
+      '<section class="hero" data-hero><h1>' + esc(greeting) + '</h1>' +
+      '<p class="hero__sub">Frag wie einen Kollegen. Steht es im Wiki, siehst du die <strong>Antwort ' + chefVon() + '</strong> schon beim Tippen. Sonst hilft die KI – und ' + chefNom() + ' ergänzt das Wiki.</p></section>' +
       '<div class="thread-head" data-thread-head hidden><h1 class="thread-head__title">Gespräch</h1><a class="btn btn--ghost btn--small" href="#/fragen?neu=1" data-new-thread>' + ICON.plus + 'Neue Frage</a></div>' +
       '<div class="thread" data-thread aria-live="polite"></div>' +
       '<form class="composer" novalidate><label class="sr-only" for="ask-q">Deine Frage</label>' +
@@ -770,7 +786,7 @@
       '<span class="ask__hint" data-tool-hint aria-live="polite"></span></div>' +
       '<button class="sendbtn" type="submit" aria-label="Frage stellen" title="Frage stellen (Enter)">' + ICON.send + '</button></div>' +
       '<div data-suggest></div></form>' +
-      '<p class="composer__foot muted small" data-foot>Enter = senden · Umschalt+Enter = neue Zeile · KI-Antworten sind als „nicht vom Chef geprüft“ markiert</p>' +
+      '<p class="composer__foot muted small" data-foot>Enter = senden · Umschalt+Enter = neue Zeile · KI-Antworten sind als „nicht ' + chefVon() + ' geprüft“ markiert</p>' +
       '<div class="start" data-start>' +
       '<div class="chips chips--center" aria-label="Beispielfragen">' + SAMPLE_QUESTIONS.map(function (c) { return '<button type="button" class="chip" data-chip>' + esc(c) + '</button>'; }).join('') + '</div>' +
       '<div class="start__grid"><section><h2 class="section-h">Neu im Wiki</h2><div class="minilist">' +
@@ -805,17 +821,40 @@
     nt.addEventListener('click', function (e) { if (location.hash === nt.getAttribute('href')) { e.preventDefault(); route(); } });
 
     var asked = false; // nach dem Absenden keine Vorschläge mehr einblenden, bis neu getippt wird
+    var instantHit = null;
+    /* Sofort-Antwort: schon beim Tippen die beste Chef-Antwort zeigen – ein Klick, keine Wartezeit auf die KI */
     var lookup = debounce(async function (q) {
-      if (asked || history.length) { suggest.innerHTML = ''; return; }
-      if (q.length < 4) { suggest.innerHTML = ''; return; }
+      if (asked || history.length || q.length < 4) { suggest.innerHTML = ''; instantHit = null; return; }
       try {
         var hits = (await api.search(q, 4)).filter(function (h) { return (h.relevanz || 0) >= 0.5 || h.score > 0.1; });
         if (asked || input.value.trim() !== q) return;
-        suggest.innerHTML = hits.length ? '<div class="suggest"><div class="suggest__head">' + ICON.book + 'Steht schon im Wiki</div>' + hits.map(function (h) {
-          return '<a href="#/wissen/' + h.id + '"><span>' + esc(h.title) + '</span><small>' + esc(h.category || '') + '</small></a>';
-        }).join('') + '</div>' : '';
+        if (!hits.length) { suggest.innerHTML = ''; instantHit = null; return; }
+        var top = hits[0], rest = hits.slice(1);
+        instantHit = top;
+        suggest.innerHTML = '<div class="instant" aria-live="polite"><p class="instant__who">' + ICON.check + 'Steht im Wiki – Antwort ' + chefVon(top) + '</p>' +
+          '<p class="instant__title">' + esc(top.title) + '</p><p class="instant__text">' + esc(snippet(top.answer, 260)) + '</p>' +
+          '<div class="instant__actions"><button type="button" class="btn btn--small" data-instant-open>Antwort anzeigen</button>' +
+          '<button type="button" class="btn btn--ghost btn--small" data-instant-ask>' + ICON.spark + 'Meine Frage trotzdem stellen</button></div>' +
+          (rest.length ? '<div class="instant__more">' + rest.map(function (h) { return '<a href="#/wissen/' + h.id + '">' + esc(h.title) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+        $('[data-instant-open]', suggest).addEventListener('click', function () { showInstant(top); });
+        $('[data-instant-ask]', suggest).addEventListener('click', function () { form.requestSubmit(); });
       } catch (e) { suggest.innerHTML = ''; }
-    }, 350);
+    }, 220);
+    // Chef-Antwort direkt ins Gespräch übernehmen – ohne Umweg über den Server
+    function showInstant(hit) {
+      var q = input.value.trim().replace(/\s+/g, ' ') || hit.title;
+      asked = true; suggest.innerHTML = ''; input.value = ''; autosize();
+      enterThreadMode();
+      var turn = document.createElement('div');
+      turn.className = 'turn';
+      turn.innerHTML = '<div class="bubble"><div class="bubble__who">' + avatarHtml(S.me, 'avatar--xs') + '<span>' + esc(myFirst()) + '</span></div><p class="bubble__text">' + esc(q) + '</p></div>' +
+        '<div class="turn__answer">' + entryCard(hit, { edit: true, feedback: true, question: q }) + '</div>';
+      thread.appendChild(turn);
+      hydrateFiles(turn); bindFeedback(turn);
+      history.push({ frage: q, antwort: historyText({ type: 'entry', entry: hit }) });
+      turn.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.innerWidth > 720) input.focus();
+    }
     input.addEventListener('input', function (e) { if (e.isTrusted !== false) asked = false; lookup(input.value.trim()); });
 
     function ask(text) { input.value = text; autosize(); form.requestSubmit(); }
@@ -912,7 +951,7 @@
 
   /* Verlauf für Nachfragen: knapper Text der letzten Antwort */
   function historyText(r) {
-    if (r.type === 'entry') return ('Antwort vom Chef („' + r.entry.title + '“): ' + r.entry.answer + (r.supplement ? '\nErgänzung der KI: ' + r.supplement : '')).slice(0, 2500);
+    if (r.type === 'entry') return ('Antwort ' + chefVon() + ' („' + r.entry.title + '“): ' + r.entry.answer + (r.supplement ? '\nErgänzung der KI: ' + r.supplement : '')).slice(0, 2500);
     if (r.type === 'ai') return ((r.kurz ? r.kurz + '\n' : '') + r.answer).slice(0, 2500);
     return 'Keine Antwort im Wiki.';
   }
@@ -943,14 +982,14 @@
   function aiAnswerHtml(r, thumbs) {
     var conf = CONF_TEXT[r.vertrauen] ? '<span class="conf conf--' + r.vertrauen + '" title="Wie sicher sich die KI ist">' + esc(CONF_TEXT[r.vertrauen]) + '</span>' : '';
     return '<article class="card answer answer--ai"><header class="answer__head"><span class="answer__badge answer__badge--ai">' + ICON.spark +
-      (r.demo ? 'Demo-KI · vorbereitet, nicht vom Chef geprüft' : 'KI-Antwort · nicht vom Chef geprüft') + '</span>' + conf + '</header>' +
+      (r.demo ? 'Demo-KI · vorbereitet, nicht ' + chefVon() + ' geprüft' : 'KI-Antwort · nicht ' + chefVon() + ' geprüft') + '</span>' + conf + '</header>' +
       (thumbs || '') +
       (r.kurz ? '<div class="tldr"><p class="tldr__label">Kurz gesagt</p><p class="tldr__text">' + inline(esc(r.kurz)) + '</p></div>' : '') +
       '<div class="prose">' + md(r.answer) + '</div>' +
       safetyHtml(r.sicherheit, r.meister_noetig) +
       (r.fehlende_angaben ? '<p class="missing">' + ICON.info + '<span><strong>Für eine genauere Antwort fehlt:</strong> ' + esc(r.fehlende_angaben) + '</span></p>' : '') +
       sourcesHtml(r.quellen) +
-      '<p class="forwarded">' + ICON.inbox + '<span>Die Frage ist beim Chef gelandet. Seine Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</span></p>' +
+      '<p class="forwarded">' + ICON.inbox + '<span>Die Frage ist ' + chefBei() + ' gelandet. Die Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</span></p>' +
       feedbackHtml('question', r.question_id) +
       followupsHtml(r.rueckfragen) +
       relatedHtml((r.related || []).filter(function (e) { return !(r.quellen || []).some(function (s) { return s.id === e.id; }); })) + '</article>';
@@ -960,7 +999,7 @@
     photos = photos || [];
     btn.disabled = true;
     var localThumbs = photos.length ? '<div class="qphotos">' + photos.map(function (p, i) { return '<span class="qphoto"><img src="' + p.url + '" alt="Foto ' + (i + 1) + ' zu deiner Frage"></span>'; }).join('') + '</div>' : '';
-    turn.innerHTML = '<div class="bubble"><div class="bubble__who">' + avatarHtml(S.me, 'avatar--xs') + '<span>Du</span>' +
+    turn.innerHTML = '<div class="bubble"><div class="bubble__who">' + avatarHtml(S.me, 'avatar--xs') + '<span>' + esc(myFirst()) + '</span>' +
       (opts.verlauf && opts.verlauf.length ? '<span class="tag">Nachfrage</span>' : '') + '</div><p class="bubble__text">' + esc(q) + '</p>' + localThumbs + '</div>' +
       '<div class="turn__answer"><div class="card thinking"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div><strong data-step>' +
       (photos.length ? 'Fotos werden hochgeladen …' : 'Ich suche im Wiki …') + '</strong><div class="muted small">Das dauert meist nur ein paar Sekunden.</div></div></div></div>';
@@ -989,8 +1028,8 @@
           ki_fehler: 'Die KI ist gerade nicht erreichbar.',
           ki_abgelehnt: 'Die KI kann diese Frage nicht beantworten.'
         }[r.reason] || '';
-        result.innerHTML = '<article class="card answer"><header class="answer__head"><span class="answer__badge answer__badge--none">' + ICON.inbox + 'An den Chef weitergeleitet</span></header>' +
-          '<p>Dazu steht noch nichts im Wiki. ' + esc(why) + ' <strong>Deine Frage ist beim Chef gelandet.</strong> Seine Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</p>' +
+        result.innerHTML = '<article class="card answer"><header class="answer__head"><span class="answer__badge answer__badge--none">' + ICON.inbox + 'An ' + chefAkk() + ' weitergeleitet</span></header>' +
+          '<p>Dazu steht noch nichts im Wiki. ' + esc(why) + ' <strong>Deine Frage ist ' + chefBei() + ' gelandet.</strong> Die Antwort findest du später unter <a href="#/meine-fragen">Meine Fragen</a>.</p>' +
           relatedHtml(r.related) + '</article>';
         refreshOpenCount();
       }
@@ -1015,7 +1054,7 @@
     if (token !== renderToken) return;
     var q = query(), cat = q.kat ? +q.kat : 0;
     main.innerHTML =
-      '<div class="page-head"><div><p class="eyebrow">Wissen</p><h1>Alles im Wiki</h1><p>' + plural(entries.length, 'Eintrag', 'Einträge') + ' vom Chef</p></div>' +
+      '<div class="page-head"><div><p class="eyebrow">Wissen</p><h1>Alles im Wiki</h1><p>' + plural(entries.length, 'Eintrag', 'Einträge') + ' ' + chefVon() + '</p></div>' +
       (isChef() ? '<a class="btn" href="#/pflegen/neu">' + ICON.plus + 'Neuer Eintrag</a>' : '') + '</div>' +
       '<div class="toolbar"><label class="sr-only" for="k-q">Im Wiki suchen</label><input id="k-q" class="input" type="search" placeholder="Im Wiki suchen …"></div>' +
       '<div class="chips" style="margin:0 0 20px" data-cats><button type="button" class="chip" data-cat="0">Alle</button>' +
@@ -1057,13 +1096,13 @@
     var list = await api.myQuestions(S.me.id);
     if (token !== renderToken) return;
     main.innerHTML = '<div class="page-head"><div><p class="eyebrow">Meine Fragen</p><h1>Fragen, die noch nicht im Wiki standen</h1>' +
-      '<p>Hier siehst du, ob der Chef deine Frage schon beantwortet hat.</p></div><a class="btn" href="#/fragen">Neue Frage</a></div>' +
+      '<p>Hier siehst du, ob ' + chefNom() + ' deine Frage schon beantwortet hat.</p></div><a class="btn" href="#/fragen">Neue Frage</a></div>' +
       '<div class="list">' + (list.length ? list.map(function (q) {
         var st = q.status;
         return '<div class="item"><div class="item__top"><h3 class="item__title">' + esc(q.question) + '</h3>' +
-          '<span class="status status--' + st + '">' + (st === 'offen' ? 'Wartet auf den Chef' : st === 'erledigt' ? 'Vom Chef beantwortet' : 'Geschlossen') + '</span></div>' +
+          '<span class="status status--' + st + '">' + (st === 'offen' ? 'Wartet auf ' + chefAkk() + '' : st === 'erledigt' ? 'Beantwortet ' + chefVon() + '' : 'Geschlossen') + '</span></div>' +
           '<div class="item__meta"><span>Gefragt am ' + fmtDateTime(q.created_at) + '</span></div>' + qPhotosHtml(q.photos) +
-          (st === 'erledigt' && q.entry_id ? '<div class="item__actions"><a class="btn btn--small" href="#/wissen/' + q.entry_id + '">Antwort vom Chef ansehen</a></div>' : '') +
+          (st === 'erledigt' && q.entry_id ? '<div class="item__actions"><a class="btn btn--small" href="#/wissen/' + q.entry_id + '">Antwort ' + chefVon() + ' ansehen</a></div>' : '') +
           (q.ai_answer && st !== 'erledigt' ? '<details class="ai"><summary>KI-Antwort (noch nicht geprüft) anzeigen</summary><div class="prose">' + md(q.ai_answer) + '</div></details>' : '') +
           '</div>';
       }).join('') : '<div class="empty">Du hast noch keine offenen Fragen. Alles, was du gefragt hast, stand schon im Wiki.</div>') + '</div>';
@@ -1436,7 +1475,7 @@
     function wkLabel(iso) { var d = new Date(iso + 'T00:00:00'); return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }); }
     var tiles = [
       [n(s.fragen), 'Fragen gestellt', 'in den letzten ' + s.tage + ' Tagen'],
-      [pct(s.wiki, s.fragen), 'direkt aus dem Wiki', n(s.wiki) + ' Antworten vom Chef'],
+      [pct(s.wiki, s.fragen), 'direkt aus dem Wiki', n(s.wiki) + ' Antworten ' + chefVon() + ''],
       [n(s.ki), 'von der KI beantwortet', n(s.keine) + ' ohne Antwort' + (s.mit_fotos ? ' · ' + n(s.mit_fotos) + ' mit Foto' : '')],
       [n(s.offen), 'offene Fragen', 'warten auf deine Antwort'],
       [n(s.eintraege), 'Einträge im Wiki', n(s.neue_eintraege) + ' neu im Zeitraum'],

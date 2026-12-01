@@ -66,6 +66,7 @@ Die Zugriffsregeln liegen in der Datenbank (Row Level Security) – die Webseite
    supabase db query --linked -f supabase/migrations/20261111130000_bessere_suche.sql
    supabase db query --linked -f supabase/migrations/20261201000000_ki_hinweise.sql
    supabase db query --linked -f supabase/seed_beispiele.sql
+   supabase db query --linked -f supabase/seed_reich_wissen.sql   # 95 weitere Beispiel-Einträge (Firma + Fachwissen)
    ```
 4. Funktionen hochladen:
    ```bash

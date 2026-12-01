@@ -17,7 +17,7 @@
   ];
   var CATS = [], ENTRIES = [], QUESTIONS = [], seq = 100;
   var ready = fetch('supabase/seed_beispiele.sql').then(function (r) { return r.text(); }).then(function (sql) {
-    var names = ['Heizung', 'Wärmepumpe', 'Sanitär & Trinkwasser', 'Bad', 'Klimaanlage', 'Kundendienst & Notdienst', 'Arbeitssicherheit', 'Werkstatt & Material', 'Büro & Abläufe', 'Ausbildung'];
+    var names = ['Firma & Team', 'Heizung', 'Wärmepumpe', 'Sanitär & Trinkwasser', 'Bad', 'Klimaanlage', 'Kundendienst & Notdienst', 'Arbeitssicherheit', 'Werkstatt & Material', 'Büro & Abläufe', 'Ausbildung'];
     CATS = names.map(function (n, i) { return { id: i + 1, name: n, sort: (i + 1) * 10 }; });
     var re = /\('((?:[^']|'')*)',\s*'((?:[^']|'')*)',\s*'((?:[^']|'')*)',\s*\$\$([\s\S]*?)\$\$\)/g, m, i = 0;
     while ((m = re.exec(sql))) {
@@ -28,6 +28,17 @@
         answer: m[4].trim(), attachments: [], is_example: true, updated_at: new Date(Date.now() - i * 86400000 * 2).toISOString()
       });
     }
+    // weitere Beispiel-Einträge aus assets/vorschau-daten.js (Firmen-Website + Fachwissen)
+    var have = {};
+    ENTRIES.forEach(function (e) { have[e.title.toLowerCase()] = true; });
+    (window.REICH_VORSCHAU_EINTRAEGE || []).forEach(function (x, j) {
+      if (have[x.title.toLowerCase()]) return;
+      var c = CATS.filter(function (k) { return k.name === x.category; })[0];
+      ENTRIES.push({
+        id: 1000 + j, title: x.title, keywords: x.keywords, category_id: c ? c.id : null, answer: x.answer,
+        attachments: [], is_example: true, updated_at: new Date(Date.now() - (j % 40) * 3600000 * 7).toISOString()
+      });
+    });
     QUESTIONS.push({
       id: 1, question: 'Wärmepumpe taktet ständig, was kann ich prüfen?', asked_by: 'u-marko', status: 'offen', photos: [],
       created_at: new Date(Date.now() - 3600000 * 5).toISOString(), ai_answer: AI.takt.answer
@@ -114,7 +125,7 @@
       var hits = rank(follow ? opts.verlauf[opts.verlauf.length - 1].frage + ' ' + q : q);
       var ai = findAi(q);
       var top = hits[0];
-      if (!ai && top && top.relevanz >= 0.6 && !follow) {
+      if (top && top.relevanz >= (ai ? 0.75 : 0.6) && !follow) {
         return { type: 'entry', entry: top, related: hits.slice(1, 4), via: 'suche', supplement: null, note: null, sicherheit: [], rueckfragen: [] };
       }
       if (ai) {

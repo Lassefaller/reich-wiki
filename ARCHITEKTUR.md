@@ -31,6 +31,32 @@ Handy / PC (Browser)                 Supabase (EU, Frankfurt)                   
 - **Datenbank & Anmeldung:** Supabase. Wer was sehen darf, regelt die Datenbank selbst (Row Level Security) – die Webseite kann nichts freischalten.
 - **KI:** nur die Supabase-Funktion `frage` spricht mit Claude. Der Browser bekommt den Claude-Schlüssel nie zu sehen.
 
+## Wie läuft der „Server“ über Supabase?
+
+Es gibt **keinen eigenen Server**, den jemand warten, updaten oder neu starten muss. Supabase stellt vier fertige Bausteine bereit:
+
+| Baustein | Was er macht | Läuft wo |
+|---|---|---|
+| **Postgres-Datenbank** | Einträge, Fragen, Benutzer, Statistik, Suche (deutsche Volltextsuche direkt in der Datenbank) | Supabase-Rechenzentrum Frankfurt, dauerhaft |
+| **Auth** | Anmeldung mit Benutzername + Passwort, Sitzungen | Supabase |
+| **Storage** | Fotos und PDFs (privat, nur mit Anmeldung abrufbar) | Supabase |
+| **Edge Functions** | Unser eigener Server-Code: `frage` (KI) und `zugaenge` (Benutzerverwaltung) | Supabase, **startet nur bei Bedarf** pro Anfrage (serverlos, Deno/TypeScript) |
+
+Ablauf einer Frage: Browser → Edge Function `frage` (prüft Anmeldung, sucht im Wiki, ruft Claude) → Antwort zurück, meist in 2–8 Sekunden.
+Die Webseite selbst ist nur eine Sammlung statischer Dateien (GitHub Pages oder jeder Webspace).
+
+Hochladen/Ändern: `supabase functions deploy frage` – die neue Version ist sofort aktiv, ohne Ausfallzeit.
+Überwachung: Supabase-Dashboard → Edge Functions → Logs (Fehler, Laufzeit) und Reports (Datenbank-Last).
+
+## Läuft der KI-Agent über Claude?
+
+**Ja – sobald der Claude-Schlüssel hinterlegt ist.** Die Funktion `frage` ruft direkt die offizielle Claude API von Anthropic auf
+(Modell `claude-opus-5-5`, mit automatischem Ausweichmodell bei Überlast). Es gibt keinen Umweg über andere KI-Anbieter.
+
+- **Ohne** `ANTHROPIC_API_KEY` läuft der **Demo-Modus**: vorbereitete Antworten aus `demo.ts`. Erkennbar am Hinweis „Demo-KI“ an der Antwort.
+- **Mit** Schlüssel antwortet Claude auf jede Frage. Erkennbar am Hinweis „KI-Antwort“ (ohne „Demo“).
+- Ob die Demo bei David gerade mit Schlüssel läuft, lässt sich nur im Supabase-Dashboard sehen (Edge Functions → Secrets). Laut Projektverlauf war bisher keiner hinterlegt.
+
 ## Die Schnittstelle zu Claude im Detail
 
 Die Funktion `supabase/functions/frage/` besteht aus drei Dateien:
@@ -105,16 +131,58 @@ Der Free-Tarif pausiert Projekte nach 7 Tagen ohne Nutzung und hat keine täglic
 - Hinweis an Mitarbeiter: keine Kundendaten (Namen, Adressen) in Fragen oder auf Fotos
 - Datenschutzhinweis im Impressum/Datenschutz des Kunden ergänzen (KI-Dienst, Speicherort EU)
 
+## Technisch an weitere Kunden verkaufen – so geht's
+
+**Was pro Kunde angepasst wird** (heute ca. 2–4 Stunden Einrichtung):
+
+| Was | Wo |
+|---|---|
+| Supabase-Projekt anlegen (Frankfurt), Migrationen + Beispiel-Einträge einspielen, Funktionen hochladen, Claude-Schlüssel hinterlegen | Supabase-Dashboard / CLI |
+| Projekt-Adresse + öffentlicher Schlüssel | `assets/config.js` |
+| Logo, Farben, Favicon | `assets/img/`, Farbwerte oben in `assets/app.css` |
+| Team-Fotos und Funktionen | `assets/team.js`, `assets/team/` |
+| Firmenbeschreibung für die KI (Ort, Gewerke) | erster Absatz von `SYSTEM` in `supabase/functions/frage/prompt.ts` |
+| Fachgebiete/Normen im Prompt (nur wenn anderes Gewerk, z. B. Elektro) | `<fachlicher_rahmen>` in `prompt.ts` |
+| Eigene Adresse, z. B. `wiki.kundenname.de` | GitHub Pages „Custom domain“ oder Webspace des Kunden |
+| Beispiel-Einträge aus der Kunden-Website | `supabase/daten/*.json` → `node tools/seed-bauen.mjs` |
+
+**Empfohlener Ablauf beim Verkauf:**
+1. **Vorführen** mit `vorschau.html` (läuft ohne Login und ohne Kosten, Beispieldaten des Kunden einspielbar).
+2. **Code-Vorlage:** ein privates Repo `faller-media/wiki-vorlage`; pro Kunde eine Kopie (nicht Fork, damit privat möglich).
+3. **Einrichtung** nach der Tabelle oben, danach `node tools/ki-pruefung.ts` laufen lassen und den Bericht dem Kunden zeigen.
+4. **Übergabe:** Chef-Zugang anlegen, Mitarbeiter-Zugänge im Wiki unter „Zugänge“, 30 Minuten Einweisung.
+
+**Preismodell (Vorschlag):** einmalige Einrichtung + monatliche Pauschale, in der Supabase, Claude-Kosten (mit Tageslimit pro Person gedeckelt), Updates und Support enthalten sind.
+Die laufenden Kosten pro Kunde liegen grob bei 25–55 € im Monat (siehe oben), der Rest ist Marge.
+
+**Rechtliches:** Anthropic erlaubt, Claude über die API in eigene Produkte für Kunden einzubauen (Commercial Terms); die Usage Policy gilt weiter.
+Ihr braucht einen AVV mit jedem Kunden und die AVVs mit Supabase und Anthropic als Unterauftragsverarbeiter. Vor dem ersten Verkauf von einem Anwalt bzw. Datenschutzbeauftragten prüfen lassen.
+
+**Was vor dem zweiten Kunden noch sinnvoll wäre** (nicht nötig für Reich):
+- Firmenname/-beschreibung aus `prompt.ts` in eine Einstellungstabelle verschieben, damit kein Code pro Kunde geändert werden muss
+- Einrichtung als Skript (`tools/neuer-kunde.mjs`), das Projekt, Migrationen und Funktionen in einem Rutsch anlegt
+
 ## Stand der Demo und was für den Livegang fehlt
 
 Die Demo `https://david754342.github.io/reich-wiki/` läuft gegen das Supabase-Projekt `ktgyllpfcpokieoltkvz`.
 Ohne hinterlegten `ANTHROPIC_API_KEY` antwortet sie mit den vorbereiteten Demo-Antworten.
 
 Für die neue Version (01.12.2026):
-1. Migration einspielen: `supabase db query --linked -f supabase/migrations/20261201000000_ki_hinweise.sql`
+1. Migration und neue Beispiel-Einträge einspielen: `supabase db query --linked -f supabase/migrations/20261201000000_ki_hinweise.sql` und `supabase db query --linked -f supabase/seed_reich_wissen.sql`
 2. Funktion hochladen: `supabase functions deploy frage --use-api` (lädt `index.ts`, `prompt.ts`, `demo.ts`)
 3. `ANTHROPIC_API_KEY` als Geheimnis hinterlegen (Supabase → Edge Functions → Secrets)
 4. Antwortqualität prüfen: `node tools/ki-pruefung.ts` (braucht den Schlüssel als Umgebungsvariable) → Bericht in `tools/ki-pruefung-bericht.md`
 
 Die Webseite ist abwärtskompatibel: Solange die alte Funktion läuft, zeigt sie die Antworten wie bisher – Kurzfassung,
 Sicherheitsblock und Folgefragen erscheinen, sobald die neue Funktion hochgeladen ist.
+
+## Beispiel-Einträge (Stand 01.12.2026)
+
+110 Einträge: 15 ursprüngliche (`seed_beispiele.sql`) + 95 neue (`seed_reich_wissen.sql`, Quelle `supabase/daten/*.json`).
+
+- **35 Firmen-Einträge** (`reich_firma.json`) stammen aus dem **Website-Entwurf von faller-media**, nicht aus der offiziellen Reich-Website.
+  Vor dem Import bitte mit Sohel abstimmen. Offene Widersprüche: Notdienstzeiten (Samstag fehlt, „rund um die Uhr“ vs. bis 22 Uhr),
+  Bewerbungs-E-Mail (info@ oder miah@), 36-Stunden- vs. 4-Tage-Woche, Notdienst-Zuschläge nur für Stammkunden.
+- **60 Fachwissen-Einträge** (`reich_fachwissen.json`). Von einer Fachkraft gegenlesen lassen, vor allem konkrete Zahlen:
+  CO-Grenzwerte, Prüfdrücke Gas/Trinkwasser, Dämmstärken GEG, TA-Lärm-Werte, Maße DIN 18040-2, F-Gase-Kategorien, Steuerbonus.
+- Alle sind als „Beispiel“ markiert. Ändern: JSON bearbeiten → `node tools/seed-bauen.mjs` → SQL erneut ausführen (vorhandene Titel werden übersprungen).
