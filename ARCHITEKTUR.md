@@ -186,3 +186,13 @@ Sicherheitsblock und Folgefragen erscheinen, sobald die neue Funktion hochgelade
 - **60 Fachwissen-Einträge** (`reich_fachwissen.json`). Von einer Fachkraft gegenlesen lassen, vor allem konkrete Zahlen:
   CO-Grenzwerte, Prüfdrücke Gas/Trinkwasser, Dämmstärken GEG, TA-Lärm-Werte, Maße DIN 18040-2, F-Gase-Kategorien, Steuerbonus.
 - Alle sind als „Beispiel“ markiert. Ändern: JSON bearbeiten → `node tools/seed-bauen.mjs` → SQL erneut ausführen (vorhandene Titel werden übersprungen).
+
+## Live-Betrieb Reich (Stand 01.12.2026)
+
+- Supabase-Projekt **`reich-wiki`** (`nxoejnxqodytkfklwono`, Frankfurt, Free-Tarif) in der Organisation von Lasse.
+- Funktionen: `frage` (KI), `zugaenge` (Benutzer). `einrichten` und `ki-test` sind abgeschaltet (antworten mit 410).
+- Die Live-Version von `frage` lädt `prompt.ts` fest verknüpft aus GitHub (jsDelivr, Commit-Hash im Import) und enthält **keine** Demo-Antworten.
+  Neue Anweisungen live bringen: `prompt.ts` ändern → committen/pushen → Commit-Hash im Import der Live-Funktion anpassen → `frage` neu hochladen.
+- Claude-Schlüssel `reich-wiki-supabase` (gültig bis **8.12.2027**) liegt als Secret `ANTHROPIC_API_KEY` in Supabase. Vor Ablauf neuen Schlüssel anlegen und das Secret ersetzen.
+- Live-Test 01.12.: Treffer im Wiki werden erkannt und ergänzt, eigene Antworten fachlich gut, keine erfundenen Preise. Gründlichkeit für beide Stufen „low“ (vorher „medium“: 20–27 s).
+- Zugangsdaten: lokal in `Zugangsdaten-Reich-Wiki.txt` (nie im Repo).
