@@ -947,9 +947,11 @@
 
     /* Gespräch lesen: Runterscrollen blendet die Eingabeleiste aus (auch am Ende), Hochscrollen holt sie zurück.
        Das „Gummiband“ am iPhone (Scrollen über das Ende hinaus) zählt nicht als Hochscrollen. */
+    var composerHidden = false;
+    function setComposerHidden(h) { if (h !== composerHidden) { composerHidden = h; form.classList.toggle('is-hidden', h); } }
     function watchComposer() {
-      var lastY = window.scrollY, ticking = false, hidden = false;
-      function setHidden(h) { if (h !== hidden) { hidden = h; form.classList.toggle('is-hidden', h); } }
+      var lastY = window.scrollY, ticking = false;
+      var setHidden = setComposerHidden;
       function update() {
         ticking = false;
         if (!document.body.contains(form)) { window.removeEventListener('scroll', onScroll); return; }
@@ -958,7 +960,8 @@
         var dy = y - lastY;
         if (Math.abs(dy) < 8) return; // kleine Zitterbewegungen ignorieren
         lastY = y;
-        if (document.activeElement === input || sendBtn.disabled) { setHidden(false); return; }
+        if (sendBtn.disabled) return; // während die Antwort lädt, bleibt die Leiste weg
+        if (document.activeElement === input) { setHidden(false); return; }
         if (dy > 0 && y > 80) setHidden(true);
         else if (dy < 0) setHidden(false);
       }
@@ -978,13 +981,18 @@
       var sent = photos.slice(); photos = []; renderPhotos();
       input.value = ''; autosize();
       enterThreadMode();
+      // Frage ist raus: Tastatur zu, Eingabeleiste weg – Platz für die Antwort
+      input.blur();
+      setComposerHidden(true);
       var turn = document.createElement('div');
       turn.className = 'turn';
       thread.appendChild(turn);
       var res = await runAsk(q, turn, sendBtn, sent, { detail: detail, verlauf: history.slice(-3) });
       if (res) history.push(res);
       $$('[data-followup]', turn).forEach(function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-followup')); }); });
-      if (window.innerWidth > 720) input.focus();
+      // Am PC (Maus, kein Wischen) kommt die Leiste nach der Antwort zurück; am Handy holt man sie mit Hochwischen
+      if (window.innerWidth > 720) { setComposerHidden(false); input.focus(); }
+      else if (!res) setComposerHidden(false); // Fehler: gleich wieder fragen können
     });
     var pre = query().frage;
     if (pre) ask(pre); else input.focus();
